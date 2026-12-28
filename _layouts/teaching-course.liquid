@@ -1,0 +1,157 @@
+---
+layout: default
+---
+{%- comment -%}
+  Course page. All content comes from the front matter of a file in _teachings/.
+  Empty fields show as "to be announced", so a page can go up before the details are known.
+{%- endcomment -%}
+{%- capture tba -%}<span class="tc-tba">To be announced</span>{%- endcapture -%}
+{%- assign n_lec = page.lectures | size -%}
+<link rel="stylesheet" href="{{ '/assets/teaching/teaching.css' | relative_url }}">
+<div class="post tc tc-course">
+<p class="tc-back"><a href="{{ '/teaching/' | relative_url }}">← All teaching</a></p>
+<header class="post-header">
+<h1 class="post-title">{{ page.title }}</h1>
+<p class="tc-course-sub">
+{%- if page.code -%}<span class="tc-code">{{ page.code }}</span>{%- else -%}<span class="tc-code tc-code-tba">Code TBA</span>{%- endif -%}
+<span>{{ page.term | default: 'Term TBA' }}</span>
+{%- if page.programme -%}<span>{{ page.programme }}</span>{%- endif -%}
+{%- if page.credits -%}<span>{{ page.credits }} credits</span>{%- endif -%}
+</p>
+</header>
+
+{%- if page.status == 'upcoming' -%}
+<div class="tc-banner">This course starts next semester. The schedule, notes and slides will appear on this page as the course runs.</div>
+{%- endif -%}
+
+<nav class="tc-jump tc-jump-course" aria-label="On this page">
+<a href="#about">About</a>
+<a href="#announcements">Announcements</a>
+<a href="#logistics">Logistics</a>
+<a href="#syllabus">Syllabus</a>
+<a href="#schedule">Lectures{% if n_lec > 0 %} ({{ n_lec }}){% endif %}</a>
+<a href="#assessment">Assessment</a>
+<a href="#books">Books</a>
+<a href="#resources">Resources</a>
+</nav>
+
+<section id="about" class="tc-section">
+<h2 class="tc-h2">About the course</h2>
+{%- assign body = content | strip -%}
+{%- if body != "" -%}{{ content }}{%- else -%}<p>{{ tba }}</p>{%- endif -%}
+</section>
+
+<section id="announcements" class="tc-section">
+<h2 class="tc-h2">Announcements</h2>
+{%- if page.announcements and page.announcements.size > 0 -%}
+<ul class="tc-ann">
+{%- for a in page.announcements -%}
+<li><span class="tc-date">{{ a.date | date: "%d %b %Y" }}</span> {{ a.text | markdownify | remove: '<p>' | remove: '</p>' }}</li>
+{%- endfor -%}
+</ul>
+{%- else -%}
+<p class="tc-muted">No announcements yet.</p>
+{%- endif -%}
+</section>
+
+<section id="logistics" class="tc-section">
+<h2 class="tc-h2">Logistics</h2>
+<dl class="tc-facts">
+<div><dt>Instructor</dt><dd>{{ page.instructor | default: tba }}</dd></div>
+<div><dt>Classes</dt><dd>{{ page.classes | default: tba }}</dd></div>
+<div><dt>Venue</dt><dd>{{ page.venue | default: tba }}</dd></div>
+<div><dt>Office hours</dt><dd>{{ page.office_hours | default: tba }}</dd></div>
+{%- if page.teaching_assistants -%}<div><dt>Teaching assistants</dt><dd>{{ page.teaching_assistants }}</dd></div>{%- endif -%}
+<div><dt>Contact</dt><dd>{{ page.contact | default: 'By email; the address is on the <a href="/">about page</a>.' }}</dd></div>
+</dl>
+</section>
+
+<section id="syllabus" class="tc-section">
+<h2 class="tc-h2">Syllabus</h2>
+{%- if page.units and page.units.size > 0 -%}
+<ol class="tc-units">
+{%- for u in page.units -%}
+<li><strong>{{ u.title }}</strong>{%- if u.hours -%} <span class="tc-muted tc-small">· {{ u.hours }} hours</span>{%- endif -%}
+{%- if u.topics -%}<div class="tc-unit-topics">{{ u.topics | markdownify | remove: '<p>' | remove: '</p>' }}</div>{%- endif -%}</li>
+{%- endfor -%}
+</ol>
+{%- else -%}
+<p>{{ tba }}</p>
+{%- endif -%}
+</section>
+
+<section id="schedule" class="tc-section">
+<h2 class="tc-h2">Lectures</h2>
+{%- if n_lec > 0 -%}
+<div class="tc-table-wrap">
+<table class="tc-table tc-lec-table">
+<thead><tr><th>#</th><th>Date</th><th>Topic</th><th>Material</th></tr></thead>
+<tbody>
+{%- for l in page.lectures -%}
+<tr>
+<td data-label="#">{{ forloop.index }}</td>
+<td data-label="Date">{%- if l.date -%}{{ l.date | date: "%a %d %b" }}{%- else -%}<span class="tc-muted">TBA</span>{%- endif -%}</td>
+<td data-label="Topic"><strong>{{ l.topic }}</strong>{%- if l.reading -%}<div class="tc-muted tc-small">Reading: {{ l.reading }}</div>{%- endif -%}</td>
+<td data-label="Material"><div class="tc-chips">
+{%- if l.notes -%}<a class="tc-chip" href="{{ l.notes | relative_url }}" target="_blank" rel="noopener">Notes</a>{%- endif -%}
+{%- if l.slides -%}<a class="tc-chip" href="{{ l.slides | relative_url }}" target="_blank" rel="noopener">Slides</a>{%- endif -%}
+{%- if l.notebook -%}<a class="tc-chip" href="{{ l.notebook | relative_url }}" target="_blank" rel="noopener">Notebook</a>{%- endif -%}
+{%- if l.practice -%}<a class="tc-chip" href="{{ l.practice | relative_url }}" target="_blank" rel="noopener">Practice</a>{%- endif -%}
+{%- if l.video -%}<a class="tc-chip" href="{{ l.video }}" target="_blank" rel="noopener">Video</a>{%- endif -%}
+</div></td>
+</tr>
+{%- endfor -%}
+</tbody>
+</table>
+</div>
+{%- else -%}
+<p class="tc-muted">Lectures will be listed here as the course runs, each with its notes, slides and practice problems.</p>
+{%- endif -%}
+</section>
+
+<section id="assessment" class="tc-section">
+<h2 class="tc-h2">Assessment</h2>
+{%- if page.assessment and page.assessment.size > 0 -%}
+<div class="tc-table-wrap">
+<table class="tc-table">
+<thead><tr><th>Component</th><th>Weight</th><th>Details</th></tr></thead>
+<tbody>
+{%- for a in page.assessment -%}
+<tr><td data-label="Component">{{ a.component }}</td><td data-label="Weight">{{ a.weight }}</td><td data-label="Details">{{ a.details }}</td></tr>
+{%- endfor -%}
+</tbody>
+</table>
+</div>
+{%- else -%}
+<p>{{ tba }}</p>
+{%- endif -%}
+</section>
+
+<section id="books" class="tc-section">
+<h2 class="tc-h2">Books</h2>
+{%- if page.books and page.books.size > 0 -%}
+<ul class="tc-books">
+{%- for b in page.books -%}
+<li><em>{{ b.title }}</em>{%- if b.authors -%}, {{ b.authors }}{%- endif -%}{%- if b.note -%} <span class="tc-muted tc-small">({{ b.note }})</span>{%- endif -%}</li>
+{%- endfor -%}
+</ul>
+{%- else -%}
+<p>{{ tba }}</p>
+{%- endif -%}
+</section>
+
+<section id="resources" class="tc-section">
+<h2 class="tc-h2">Resources</h2>
+{%- if page.resources and page.resources.size > 0 -%}
+<ul class="tc-books">
+{%- for r in page.resources -%}
+<li><a href="{{ r.url | relative_url }}" target="_blank" rel="noopener">{{ r.title }}</a>{%- if r.note -%}: {{ r.note }}{%- endif -%}</li>
+{%- endfor -%}
+</ul>
+{%- else -%}
+<p class="tc-muted">None yet.</p>
+{%- endif -%}
+</section>
+
+<p class="tc-back"><a href="{{ '/teaching/' | relative_url }}">← All teaching</a></p>
+</div>

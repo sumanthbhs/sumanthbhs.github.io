@@ -1,0 +1,102 @@
+/* Teaching pages: /teaching/ and the course pages in _teachings/.
+   Colours come from the al-folio theme variables, so light and dark mode both work. */
+.tc { --tc-radius: 10px; --tc-gap: 1rem; }
+.tc-visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tc-muted { color: var(--global-text-color-light); font-weight: normal; }
+.tc-small { font-size: 0.88rem; }
+.tc-stats { color: var(--global-text-color-light); margin: 0.25rem 0 1rem; }
+
+/* Toolbar: search + jump links */
+.tc-toolbar { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: center; margin-bottom: 1.5rem; }
+.tc-search { flex: 1 1 16rem; margin: 0; }
+.tc-search input { width: 100%; padding: 0.55rem 0.85rem; border: 1px solid var(--global-divider-color); border-radius: 999px;
+  background: var(--global-bg-color); color: var(--global-text-color); font-size: 0.95rem; }
+.tc-search input:focus { outline: 2px solid var(--global-theme-color); outline-offset: 1px; }
+.tc-jump { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.tc-jump a { font-size: 0.85rem; padding: 0.25rem 0.7rem; border-radius: 999px; border: 1px solid var(--global-divider-color);
+  color: var(--global-text-color); text-decoration: none; }
+.tc-jump a:hover { border-color: var(--global-theme-color); color: var(--global-theme-color); }
+.tc-jump-course { margin: 0.5rem 0 1.5rem; position: sticky; top: 56px; z-index: 5; background: var(--global-bg-color); padding: 0.5rem 0; }
+.tc-nomatch { color: var(--global-text-color-light); font-style: italic; }
+
+/* Sections and headings */
+.tc-section { margin: 2.25rem 0; scroll-margin-top: 110px; }
+.tc-h2 { font-size: 1.45rem; margin-bottom: 0.75rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--global-divider-color); }
+
+/* Cards */
+.tc-card { border: 1px solid var(--global-divider-color); border-radius: var(--tc-radius); padding: 1rem 1.15rem;
+  background: var(--global-card-bg-color, var(--global-bg-color)); }
+.tc-card-title { font-size: 1.15rem; margin: 0.35rem 0 0.4rem; }
+.tc-card-title a { color: var(--global-text-color); text-decoration: none; }
+.tc-card-title a:hover { color: var(--global-theme-color); }
+.tc-card-text { margin: 0 0 0.75rem; }
+.tc-card-top { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.tc-now-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: var(--tc-gap); margin-bottom: 0.75rem; }
+.tc-now-card { border-left: 4px solid var(--global-theme-color); }
+.tc-mat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: var(--tc-gap); }
+.tc-res-card { max-width: 40rem; }
+
+/* Code badge, pills, chips, buttons */
+.tc-code { display: inline-block; font-family: var(--global-font-monospace, ui-monospace, monospace); font-size: 0.8rem; font-weight: 600;
+  padding: 0.1rem 0.5rem; border-radius: 6px; background: var(--global-theme-color); color: var(--global-bg-color); }
+.tc-code-tba { background: transparent; color: var(--global-text-color-light); border: 1px dashed var(--global-divider-color); font-weight: normal; }
+.tc-pill { font-size: 0.75rem; padding: 0.1rem 0.55rem; border-radius: 999px; border: 1px solid currentColor; }
+.tc-pill-soon { color: var(--global-text-color-light); }
+.tc-pill-live { color: var(--global-theme-color); }
+.tc-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.tc-chip { display: inline-block; font-size: 0.8rem; padding: 0.15rem 0.6rem; border-radius: 999px; text-decoration: none;
+  border: 1px solid var(--global-theme-color); color: var(--global-theme-color); white-space: nowrap; }
+a.tc-chip:hover { background: var(--global-theme-color); color: var(--global-bg-color); }
+.tc-chip-soon { border-style: dashed; }
+.tc-chip-plain { border-color: var(--global-divider-color); color: var(--global-text-color-light); }
+.tc-chip-quiet { border-color: var(--global-divider-color); color: var(--global-text-color); }
+.tc-btns { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+.tc-btn { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.88rem; padding: 0.35rem 0.8rem; border-radius: 8px;
+  border: 1px solid var(--global-divider-color); color: var(--global-text-color); text-decoration: none; }
+.tc-btn:hover { border-color: var(--global-theme-color); color: var(--global-theme-color); text-decoration: none; }
+.tc-btn-primary { background: var(--global-theme-color); border-color: var(--global-theme-color); color: var(--global-bg-color); font-weight: 600; }
+.tc-btn-primary:hover { color: var(--global-bg-color); opacity: 0.9; }
+.tc-count { font-size: 0.72rem; padding: 0 0.4rem; border-radius: 999px; background: var(--global-divider-color); }
+
+/* Tables (stack into cards on phones) */
+.tc-table-wrap { overflow-x: auto; }
+.tc-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.tc-table th { text-align: left; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--global-text-color-light);
+  border-bottom: 2px solid var(--global-divider-color); padding: 0.5rem 0.6rem; }
+.tc-table td { border-bottom: 1px solid var(--global-divider-color); padding: 0.6rem; vertical-align: top; }
+.tc-table tbody tr:hover { background: var(--global-hover-color, transparent); background: color-mix(in srgb, var(--global-theme-color) 5%, transparent); }
+.tc-course-name { font-weight: 600; color: var(--global-text-color); }
+a.tc-course-name:hover { color: var(--global-theme-color); }
+.tc-course-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-top: 0.3rem; }
+@media (max-width: 640px) {
+  .tc-table thead { display: none; }
+  .tc-table, .tc-table tbody, .tc-table tr, .tc-table td { display: block; width: 100%; }
+  .tc-table tr { border: 1px solid var(--global-divider-color); border-radius: var(--tc-radius); margin-bottom: 0.75rem; padding: 0.35rem 0.25rem; }
+  .tc-table td { border: none; padding: 0.3rem 0.6rem; }
+  .tc-table td[data-label]::before { content: attr(data-label); display: block; font-size: 0.72rem; text-transform: uppercase;
+    letter-spacing: 0.04em; color: var(--global-text-color-light); }
+  .tc-table td[data-label="Course"]::before { display: none; }
+  .tc-jump-course { top: 0; position: static; }
+}
+
+/* Handout lists */
+.tc-mat-list { list-style: none; padding: 0; margin: 0; }
+.tc-mat-list li { padding: 0.35rem 0; border-bottom: 1px dashed var(--global-divider-color); }
+.tc-mat-list li:last-child { border-bottom: none; }
+.tc-mat-list a::before { content: "📄 "; }
+
+/* Course pages */
+.tc-back { margin: 0.5rem 0; font-size: 0.9rem; }
+.tc-course-sub { display: flex; flex-wrap: wrap; gap: 0.35rem 0.9rem; align-items: center; color: var(--global-text-color-light); margin-top: 0.25rem; }
+.tc-banner { border: 1px solid var(--global-theme-color); border-left-width: 4px; border-radius: var(--tc-radius); padding: 0.75rem 1rem; margin: 1rem 0; }
+.tc-tba { color: var(--global-text-color-light); font-style: italic; }
+.tc-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.75rem; margin: 0; }
+.tc-facts > div { border: 1px solid var(--global-divider-color); border-radius: var(--tc-radius); padding: 0.6rem 0.85rem; }
+.tc-facts dt { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--global-text-color-light); font-weight: 600; }
+.tc-facts dd { margin: 0.15rem 0 0; }
+.tc-ann { list-style: none; padding: 0; }
+.tc-ann li { padding: 0.45rem 0; border-bottom: 1px solid var(--global-divider-color); }
+.tc-date { display: inline-block; min-width: 6.5rem; font-size: 0.85rem; color: var(--global-text-color-light); }
+.tc-units li { margin-bottom: 0.5rem; }
+.tc-unit-topics { color: var(--global-text-color-light); font-size: 0.93rem; }
+.tc-books li { margin-bottom: 0.35rem; }

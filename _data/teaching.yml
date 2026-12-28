@@ -1,0 +1,89 @@
+# -----------------------------------------------------------------------------
+# Data for the teaching page (/teaching/).
+#
+# - `now` sets the "This semester" block at the top of the page.
+# - `courses` is the course archive. One entry per course; each offering of the
+#   course is one item under `offerings`, newest first.
+# - Handouts go in assets/pdf/ and are listed under the offering's `materials`.
+#   `pages` is optional and is shown next to the link.
+# - A course that has its own page (see _teachings/) gets `page:` on its offering.
+#
+# Leave a field empty (or delete it) when it is not known yet: the page shows
+# "to be announced" for it instead.
+# -----------------------------------------------------------------------------
+
+now:
+  label: Next semester
+  term: 2026-27, even semester
+  note: Class timings and the lecture schedule will be added once the timetable is out.
+  courses:
+    - engineering-mathematics-2
+    - machine-learning-1
+
+courses:
+  - id: engineering-mathematics-2
+    title: Engineering Mathematics – 2
+    code: # course code, e.g. MTF1xxx
+    blurb: The second course in the engineering mathematics sequence.
+    offerings:
+      - year: 2026-27
+        term: Even semester
+        page: /teaching/engineering-mathematics-2/
+        upcoming: true
+
+  - id: machine-learning-1
+    title: Machine Learning – 1
+    code: # course code
+    blurb: A first course in machine learning.
+    offerings:
+      - year: 2026-27
+        term: Even semester
+        page: /teaching/machine-learning-1/
+        upcoming: true
+
+  - id: engineering-mathematics-1
+    title: Engineering Mathematics – 1
+    code: MTF101B
+    offerings:
+      - year: 2026-27
+        term: Aug 2026
+        materials:
+          - title: Lecture notes
+            url: /assets/pdf/engineering-mathematics-1-notes.pdf
+            pages: 145
+
+  - id: calculus-linear-algebra
+    title: Calculus and Linear Algebra
+    code: MTF105A
+    offerings:
+      - year: 2026-27
+        term: Aug 2026
+        materials:
+          - title: Theory notes
+            url: /assets/pdf/calculus-linear-algebra-notes.pdf
+            pages: 224
+          - title: MATLAB slides – Session 1
+            url: /assets/pdf/matlab-session-1.pdf
+            pages: 72
+          - title: MATLAB slides – Session 2
+            url: /assets/pdf/matlab-session-2.pdf
+            pages: 75
+          - title: MATLAB lab manual
+            url: /assets/pdf/matlab-lab-manual.pdf
+            pages: 19
+
+  - id: statistics-probability-data-science
+    title: Statistics and Probability for Data Science
+    code: MTC555A
+    offerings:
+      - year: 2026-27
+        term: Aug 2026
+
+resources:
+  - title: Visual math notes
+    url: https://sumanthbhs.github.io/visualmath/
+    description: >-
+      An interactive tool for exploring mathematical ideas visually. It covers Linear Algebra,
+      Calculus, and Probability & Statistics, with more topics added over time.
+    tags: [Linear Algebra, Calculus, Probability & Statistics]
+    button: Open visual notes

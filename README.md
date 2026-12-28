@@ -17,6 +17,17 @@ and hosted on GitHub Pages.
 | Site title, name, URL, theme options | `_config.yml` |
 | News / announcements | `_news/` |
 | Profile photo | `assets/img/prof_pic.jpg` |
+| Teaching page: courses, handouts, resources, "this semester" | `_data/teaching.yml` |
+| A course page (logistics, syllabus, lectures, announcements) | `_teachings/<course>.md` |
+| Handout PDFs | `assets/pdf/` |
+
+### Adding a lecture
+
+Open the course file in `_teachings/` (for example `_teachings/machine-learning-1.md`) and add an
+item under `lectures:`, copying the commented example there. Only `topic` is required; `date`,
+`notes`, `slides`, `notebook`, `practice`, `video` and `reading` are optional. The lecture count on
+`/teaching/` updates itself. A new course page needs a file in `_teachings/` (copy an existing one)
+and an entry with the same `id` in `_data/teaching.yml`.
 
 ## How it deploys
 

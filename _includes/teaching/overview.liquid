@@ -1,0 +1,128 @@
+{%- comment -%}
+  Teaching overview. Reads _data/teaching.yml and the course pages in _teachings/.
+{%- endcomment -%}
+{%- assign T = site.data.teaching -%}
+{%- assign n_courses = T.courses | size -%}
+{%- assign n_offerings = 0 -%}
+{%- assign n_handouts = 0 -%}
+{%- assign n_pages = 0 -%}
+{%- for c in T.courses -%}
+  {%- assign n_offerings = n_offerings | plus: c.offerings.size -%}
+  {%- for o in c.offerings -%}
+    {%- for m in o.materials -%}
+      {%- assign n_handouts = n_handouts | plus: 1 -%}
+      {%- if m.pages -%}{%- assign n_pages = n_pages | plus: m.pages -%}{%- endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+{%- endfor -%}
+<link rel="stylesheet" href="{{ '/assets/teaching/teaching.css' | relative_url }}">
+<div class="tc" id="tc-root">
+<p class="tc-stats">{{ n_courses }} courses · {{ n_handouts }} handouts{% if n_pages > 0 %} · {{ n_pages }} pages of notes and slides{% endif %}</p>
+<div class="tc-toolbar">
+<label class="tc-search"><span class="tc-visually-hidden">Search</span><input type="search" id="tc-search" placeholder="Search courses and handouts" autocomplete="off"></label>
+<nav class="tc-jump" aria-label="On this page">
+<a href="#tc-now">{{ T.now.label | default: 'This semester' }}</a>
+<a href="#tc-courses">Courses</a>
+<a href="#tc-materials">Handouts</a>
+<a href="#tc-resources">Resources</a>
+</nav>
+</div>
+<p class="tc-nomatch" id="tc-nomatch" hidden>Nothing matches that search.</p>
+
+<section id="tc-now" class="tc-section">
+<h2 class="tc-h2">{{ T.now.label | default: 'This semester' }} <span class="tc-muted">· {{ T.now.term }}</span></h2>
+<div class="tc-now-grid">
+{%- for cid in T.now.courses -%}
+{%- assign c = T.courses | where: 'id', cid | first -%}
+{%- assign cp = site.teachings | where: 'course_id', cid | first -%}
+{%- assign o = c.offerings | first -%}
+{%- assign n_lec = cp.lectures | size -%}
+{%- assign n_ann = cp.announcements | size -%}
+<article class="tc-card tc-now-card tc-item" data-search="{{ c.title }} {{ c.code }} {{ c.blurb }}">
+<div class="tc-card-top">
+{%- if c.code -%}<span class="tc-code">{{ c.code }}</span>{%- else -%}<span class="tc-code tc-code-tba">Code TBA</span>{%- endif -%}
+{%- if o.upcoming -%}<span class="tc-pill tc-pill-soon">Starts next semester</span>{%- else -%}<span class="tc-pill tc-pill-live">Running now</span>{%- endif -%}
+</div>
+<h3 class="tc-card-title"><a href="{{ o.page | default: cp.url | relative_url }}">{{ c.title }}</a></h3>
+{%- if c.blurb -%}<p class="tc-card-text">{{ c.blurb }}</p>{%- endif -%}
+<div class="tc-btns">
+<a class="tc-btn tc-btn-primary" href="{{ o.page | default: cp.url | relative_url }}">Course page →</a>
+<a class="tc-btn" href="{{ o.page | default: cp.url | relative_url }}#schedule">Lectures{% if n_lec > 0 %} <span class="tc-count">{{ n_lec }}</span>{% endif %}</a>
+<a class="tc-btn" href="{{ o.page | default: cp.url | relative_url }}#announcements">Announcements{% if n_ann > 0 %} <span class="tc-count">{{ n_ann }}</span>{% endif %}</a>
+</div>
+</article>
+{%- endfor -%}
+</div>
+{%- if T.now.note -%}<p class="tc-muted tc-small">{{ T.now.note }}</p>{%- endif -%}
+</section>
+
+<section id="tc-courses" class="tc-section">
+<h2 class="tc-h2">Courses</h2>
+<p class="tc-muted tc-small">One row per course. Each chip is one offering; it opens that offering's course page or its handouts.</p>
+<div class="tc-table-wrap">
+<table class="tc-table tc-courses-table">
+<thead><tr><th>Course</th><th>Taught</th><th>Years</th><th>Offerings</th></tr></thead>
+<tbody>
+{%- for c in T.courses -%}
+{%- assign first_o = c.offerings | first -%}
+{%- assign last_o = c.offerings | last -%}
+<tr class="tc-item" data-search="{{ c.title }} {{ c.code }}{% for o in c.offerings %}{% for m in o.materials %} {{ m.title }}{% endfor %}{% endfor %}">
+<td data-label="Course">
+{%- assign cpage = first_o.page -%}
+{%- if cpage -%}<a class="tc-course-name" href="{{ cpage | relative_url }}">{{ c.title }}</a>{%- else -%}<span class="tc-course-name">{{ c.title }}</span>{%- endif -%}
+<div class="tc-course-meta">{%- if c.code -%}<span class="tc-code">{{ c.code }}</span>{%- else -%}<span class="tc-code tc-code-tba">Code TBA</span>{%- endif -%}
+{%- assign n_mat = 0 -%}{%- for o in c.offerings -%}{%- assign n_mat = n_mat | plus: o.materials.size -%}{%- endfor -%}
+{%- if n_mat > 0 -%}<a class="tc-chip tc-chip-quiet" href="#tc-mat-{{ c.id }}">{{ n_mat }} handout{% if n_mat != 1 %}s{% endif %}</a>{%- endif -%}</div>
+</td>
+<td data-label="Taught">{{ c.offerings.size }}×</td>
+<td data-label="Years">{%- if first_o.year == last_o.year -%}{{ first_o.year }}{%- else -%}{{ last_o.year }} to {{ first_o.year }}{%- endif -%}</td>
+<td data-label="Offerings"><div class="tc-chips">
+{%- for o in c.offerings -%}
+{%- if o.page -%}<a class="tc-chip{% if o.upcoming %} tc-chip-soon{% endif %}" href="{{ o.page | relative_url }}">{{ o.term }} {{ o.year }}</a>
+{%- elsif o.materials -%}<a class="tc-chip" href="#tc-mat-{{ c.id }}">{{ o.term }} {{ o.year }}</a>
+{%- else -%}<span class="tc-chip tc-chip-plain">{{ o.term }} {{ o.year }}</span>{%- endif -%}
+{%- endfor -%}
+</div></td>
+</tr>
+{%- endfor -%}
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="tc-materials" class="tc-section">
+<h2 class="tc-h2">Handouts</h2>
+<p class="tc-muted tc-small">Lecture notes, slides and lab manuals as PDFs, grouped by course.</p>
+<div class="tc-mat-grid">
+{%- for c in T.courses -%}
+{%- for o in c.offerings -%}
+{%- if o.materials -%}
+<div class="tc-card tc-mat-card" id="tc-mat-{{ c.id }}">
+<h3 class="tc-card-title">{{ c.title }} <span class="tc-muted tc-small">{% if c.code %}{{ c.code }} · {% endif %}{{ o.term }} {{ o.year }}</span></h3>
+<ul class="tc-mat-list">
+{%- for m in o.materials -%}
+<li class="tc-item" data-search="{{ c.title }} {{ c.code }} {{ m.title }}"><a href="{{ m.url | relative_url }}" target="_blank" rel="noopener">{{ m.title }}</a> <span class="tc-muted tc-small">PDF{% if m.pages %} · {{ m.pages }} pp{% endif %}</span></li>
+{%- endfor -%}
+</ul>
+</div>
+{%- endif -%}
+{%- endfor -%}
+{%- endfor -%}
+</div>
+</section>
+
+<section id="tc-resources" class="tc-section">
+<h2 class="tc-h2">Resources for students</h2>
+<p class="tc-muted tc-small">Notes, references, and links that cut across courses.</p>
+{%- for r in T.resources -%}
+<article class="tc-card tc-res-card tc-item" data-search="{{ r.title }} {{ r.description }} {{ r.tags | join: ' ' }}">
+<h3 class="tc-card-title">{{ r.title }}</h3>
+<p class="tc-card-text">{{ r.description }}</p>
+{%- if r.tags -%}<div class="tc-chips">{%- for t in r.tags -%}<span class="tc-chip tc-chip-plain">{{ t }}</span>{%- endfor -%}</div>{%- endif -%}
+<div class="tc-btns"><a class="tc-btn tc-btn-primary" href="{{ r.url }}" target="_blank" rel="noopener noreferrer">{{ r.button | default: 'Open' }} →</a></div>
+</article>
+{%- endfor -%}
+<p class="tc-muted tc-small">More resources (reading recommendations, software, revision material) are coming soon.</p>
+</section>
+</div>
+<script src="{{ '/assets/teaching/teaching.js' | relative_url }}" defer></script>
