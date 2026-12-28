@@ -18,7 +18,7 @@ and hosted on GitHub Pages.
 | News / announcements | `_news/` |
 | Profile photo | `assets/img/prof_pic.jpg` |
 | Teaching page: courses, handouts, resources, "this semester" | `_data/teaching.yml` |
-| A course page (announcements, syllabus, lectures, books) | `_teachings/<course>.md` |
+| A course page (announcements, syllabus, weekly plan, lectures, formula sheets, practice sets, past papers, books) | `_teachings/<course>.md` |
 | Handout PDFs | `assets/pdf/` |
 
 ### Adding a lecture

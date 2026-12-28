@@ -24,6 +24,15 @@ units:
   # - title: Unit 1 – ...
   #   hours: 9
   #   topics: ...
+  #   formula_sheet: /assets/pdf/<file>.pdf # one-page formula sheet for this unit
+
+# Week-by-week plan, filled in as the semester goes.
+weeks:
+  # - week: 1
+  #   dates: 5–9 Jan
+  #   topic: ...
+  #   reading: Chapter 1
+  #   due: Practice set 1
 
 # One item per lecture, in order. Every field except `topic` is optional.
 # Put PDFs in assets/pdf/ and link them as /assets/pdf/<file>.pdf
@@ -35,7 +44,20 @@ lectures:
   #   notebook: # link to a Jupyter / Colab notebook
   #   practice:
   #   video:
+  #   colab: https://colab.research.google.com/github/... # shows an "Open in Colab" button
   #   reading: Chapter 1
+
+# Practice sets: problems first; add `solutions` after the tutorial.
+practice_sets:
+  # - title: Set 1 – ...
+  #   problems: /assets/pdf/<file>.pdf
+  #   solutions: /assets/pdf/<file>.pdf
+
+# Past question papers only (no schemes or answer keys).
+papers:
+  # - year: 2025-26
+  #   exam: SEE
+  #   url: /assets/pdf/<file>.pdf
 
 assessment:
   # - component: Continuous evaluation

@@ -7,6 +7,7 @@ layout: default
 {%- endcomment -%}
 {%- capture tba -%}<span class="tc-tba">To be announced</span>{%- endcapture -%}
 {%- assign n_lec = page.lectures | size -%}
+{%- capture toadd -%}<span class="tc-tba">To be added</span>{%- endcapture -%}
 <link rel="stylesheet" href="{{ '/assets/teaching/teaching.css' | relative_url }}">
 <div class="post tc tc-course">
 <p class="tc-back"><a href="{{ '/teaching/' | relative_url }}">← All teaching</a></p>
@@ -28,7 +29,11 @@ layout: default
 <a href="#about">About</a>
 <a href="#announcements">Announcements</a>
 <a href="#syllabus">Syllabus</a>
+<a href="#plan">Weekly plan</a>
 <a href="#schedule">Lectures{% if n_lec > 0 %} ({{ n_lec }}){% endif %}</a>
+<a href="#formulas">Formula sheets</a>
+<a href="#practice">Practice sets</a>
+<a href="#papers">Past papers</a>
 <a href="#assessment">Assessment</a>
 <a href="#books">Books</a>
 <a href="#resources">Resources</a>
@@ -67,6 +72,25 @@ layout: default
 {%- endif -%}
 </section>
 
+<section id="plan" class="tc-section">
+<h2 class="tc-h2">Week-by-week plan</h2>
+<div class="tc-table-wrap">
+<table class="tc-table">
+<thead><tr><th>Week</th><th>Dates</th><th>Topic</th><th>Reading</th><th>Due</th></tr></thead>
+<tbody>
+{%- if page.weeks and page.weeks.size > 0 -%}
+{%- for w in page.weeks -%}
+<tr><td data-label="Week">{{ w.week | default: forloop.index }}</td><td data-label="Dates">{{ w.dates }}</td><td data-label="Topic">{{ w.topic | default: toadd }}</td><td data-label="Reading">{{ w.reading }}</td><td data-label="Due">{{ w.due }}</td></tr>
+{%- endfor -%}
+{%- else -%}
+<tr><td data-label="Week">1</td><td data-label="Dates">{{ toadd }}</td><td data-label="Topic">{{ toadd }}</td><td data-label="Reading"></td><td data-label="Due"></td></tr>
+{%- endif -%}
+</tbody>
+</table>
+</div>
+<p class="tc-muted tc-small">Filled in week by week as the semester goes.</p>
+</section>
+
 <section id="schedule" class="tc-section">
 <h2 class="tc-h2">Lectures</h2>
 {%- if n_lec > 0 -%}
@@ -83,6 +107,8 @@ layout: default
 {%- if l.notes -%}<a class="tc-chip" href="{{ l.notes | relative_url }}" target="_blank" rel="noopener">Notes</a>{%- endif -%}
 {%- if l.slides -%}<a class="tc-chip" href="{{ l.slides | relative_url }}" target="_blank" rel="noopener">Slides</a>{%- endif -%}
 {%- if l.notebook -%}<a class="tc-chip" href="{{ l.notebook | relative_url }}" target="_blank" rel="noopener">Notebook</a>{%- endif -%}
+{%- if l.colab -%}<a class="tc-chip" href="{{ l.colab }}" target="_blank" rel="noopener">Open in Colab</a>{%- endif -%}
+{%- if l.visual -%}<a class="tc-chip" href="{{ l.visual }}" target="_blank" rel="noopener">Visual notes</a>{%- endif -%}
 {%- if l.practice -%}<a class="tc-chip" href="{{ l.practice | relative_url }}" target="_blank" rel="noopener">Practice</a>{%- endif -%}
 {%- if l.video -%}<a class="tc-chip" href="{{ l.video }}" target="_blank" rel="noopener">Video</a>{%- endif -%}
 </div></td>
@@ -93,6 +119,59 @@ layout: default
 </div>
 {%- else -%}
 <p class="tc-muted">Lectures will be listed here as the course runs, each with its notes, slides and practice problems.</p>
+{%- endif -%}
+</section>
+
+<section id="formulas" class="tc-section">
+<h2 class="tc-h2">Formula sheets</h2>
+<p class="tc-muted tc-small">One page per unit: each formula with when to use it.</p>
+{%- if page.units and page.units.size > 0 -%}
+<ul class="tc-mat-list">
+{%- for u in page.units -%}
+<li>{%- if u.formula_sheet -%}<a href="{{ u.formula_sheet | relative_url }}" target="_blank" rel="noopener">{{ u.title }}</a> <span class="tc-muted tc-small">PDF</span>{%- else -%}{{ u.title }}: {{ toadd }}{%- endif -%}</li>
+{%- endfor -%}
+</ul>
+{%- else -%}
+<p>{{ toadd }}</p>
+{%- endif -%}
+</section>
+
+<section id="practice" class="tc-section">
+<h2 class="tc-h2">Practice sets</h2>
+<p class="tc-muted tc-small">Problems for each unit. Worked solutions, with every step shown, are posted after the tutorial.</p>
+{%- if page.practice_sets and page.practice_sets.size > 0 -%}
+<div class="tc-table-wrap">
+<table class="tc-table">
+<thead><tr><th>Set</th><th>Problems</th><th>Worked solutions</th></tr></thead>
+<tbody>
+{%- for ps in page.practice_sets -%}
+<tr><td data-label="Set">{{ ps.title }}</td>
+<td data-label="Problems">{%- if ps.problems -%}<a class="tc-chip" href="{{ ps.problems | relative_url }}" target="_blank" rel="noopener">Problems</a>{%- else -%}{{ toadd }}{%- endif -%}</td>
+<td data-label="Worked solutions">{%- if ps.solutions -%}<a class="tc-chip" href="{{ ps.solutions | relative_url }}" target="_blank" rel="noopener">Solutions</a>{%- else -%}<span class="tc-muted">After the tutorial</span>{%- endif -%}</td></tr>
+{%- endfor -%}
+</tbody>
+</table>
+</div>
+{%- else -%}
+<p>{{ toadd }}</p>
+{%- endif -%}
+</section>
+
+<section id="papers" class="tc-section">
+<h2 class="tc-h2">Past question papers</h2>
+{%- if page.papers and page.papers.size > 0 -%}
+<div class="tc-table-wrap">
+<table class="tc-table">
+<thead><tr><th>Year</th><th>Exam</th><th>Paper</th></tr></thead>
+<tbody>
+{%- for q in page.papers -%}
+<tr><td data-label="Year">{{ q.year }}</td><td data-label="Exam">{{ q.exam }}</td><td data-label="Paper"><a class="tc-chip" href="{{ q.url | relative_url }}" target="_blank" rel="noopener">PDF</a></td></tr>
+{%- endfor -%}
+</tbody>
+</table>
+</div>
+{%- else -%}
+<p>{{ toadd }}</p>
 {%- endif -%}
 </section>
 
