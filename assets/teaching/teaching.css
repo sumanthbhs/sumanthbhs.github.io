@@ -1,6 +1,7 @@
 /* Teaching pages: /teaching/ and the course pages in _teachings/.
    Colours come from the al-folio theme variables, so light and dark mode both work. */
 .tc { --tc-radius: 10px; --tc-gap: 1rem; }
+.tc [hidden] { display: none !important; }
 .tc-visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .tc-muted { color: var(--global-text-color-light); font-weight: normal; }
 .tc-small { font-size: 0.88rem; }
