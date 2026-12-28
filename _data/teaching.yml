@@ -20,10 +20,9 @@ now:
     - engineering-mathematics-2
     - machine-learning-1
 
-# Courses, newest first. Each offering: year (academic year), optional term, level (UG or PG),
-# institution (left out for RUAS), and optionally `materials` and `page`. Offerings from the CV
-# (2013 to 2022-23) and from this site (2026-27); 2023-24 to 2025-26 are still to be added.
-# A course with no materials shows "Materials being digitised".
+# Courses, newest first. Each offering: either `year` (academic year) with an optional `term`, or
+# `batch` (year the batch joined) with an optional `sem`; then level (UG or PG), institution
+# (left out for RUAS), and optionally `materials` and `page`.
 courses:
   - id: engineering-mathematics-2
     title: Engineering Mathematics – 2
@@ -49,12 +48,29 @@ courses:
     code: MTE561A
     blurb: Regression, classification, supervised and unsupervised learning (M.Sc. Mathematics).
     offerings:
-      - year: "2026-27"
-        term: Even semester
+      - batch: 2026
+        sem: 2
         level: PG
         code: MTE561A
         page: /teaching/machine-learning-1/
         upcoming: true
+      - batch: 2024
+        sem: 3
+        level: PG
+      - batch: 2023
+        sem: 3
+        level: PG
+
+  - id: deep-learning-ml2
+    title: Deep Learning (Machine Learning – 2)
+    code:
+    offerings:
+      - batch: 2024
+        sem: 4
+        level: PG
+      - batch: 2023
+        sem: 4
+        level: PG
 
   - id: engineering-mathematics-1
     title: Engineering Mathematics – 1
@@ -116,7 +132,9 @@ courses:
     title: Linear Algebra
     code:
     offerings:
-      - year: "2022-23"
+      - batch: 2023
+        level: PG
+      - batch: 2022
         level: PG
 
   - id: abstract-algebra

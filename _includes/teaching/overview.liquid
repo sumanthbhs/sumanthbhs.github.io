@@ -58,7 +58,7 @@
 
 <section id="tc-courses" class="tc-section">
 <h2 class="tc-h2">Courses</h2>
-<p class="tc-muted tc-small">One row per course, newest first. Each chip is one offering (academic year, UG or PG, and the institution where it was not RUAS); a chip opens that offering's course page or handouts. The record from 2023-24 to 2025-26 is still being added.</p>
+<p class="tc-muted tc-small">One row per course, newest first. Each chip is one offering (academic year or batch, UG or PG, and the institution where it was not RUAS); a chip opens that offering's course page or handouts.</p>
 <div class="tc-table-wrap">
 <table class="tc-table tc-courses-table">
 <thead><tr><th>Course</th><th>Years</th><th>Offerings</th></tr></thead>
@@ -72,12 +72,14 @@
 {%- if cpage -%}<a class="tc-course-name" href="{{ cpage | relative_url }}">{{ c.title }}</a>{%- else -%}<span class="tc-course-name">{{ c.title }}</span>{%- endif -%}
 <div class="tc-course-meta">{%- if c.code -%}<span class="tc-code">{{ c.code }}</span>{%- elsif first_o.upcoming -%}<span class="tc-code tc-code-tba">Code TBA</span>{%- endif -%}
 {%- assign n_mat = 0 -%}{%- for o in c.offerings -%}{%- assign n_mat = n_mat | plus: o.materials.size -%}{%- endfor -%}
-{%- if n_mat > 0 -%}<a class="tc-chip tc-chip-quiet" href="#tc-mat-{{ c.id }}">{{ n_mat }} handout{% if n_mat != 1 %}s{% endif %}</a>{%- elsif cpage == nil -%}<span class="tc-chip tc-chip-plain">Materials being digitised</span>{%- endif -%}</div>
+{%- if n_mat > 0 -%}<a class="tc-chip tc-chip-quiet" href="#tc-mat-{{ c.id }}">{{ n_mat }} handout{% if n_mat != 1 %}s{% endif %}</a>{%- endif -%}</div>
 </td>
-<td data-label="Years">{%- if first_o.year == last_o.year -%}{{ first_o.year }}{%- else -%}{{ last_o.year }} to {{ first_o.year }}{%- endif -%}</td>
+{%- capture y_first -%}{% if first_o.year %}{{ first_o.year }}{% else %}{{ first_o.batch }} batch{% endif %}{%- endcapture -%}
+{%- capture y_last -%}{% if last_o.year %}{{ last_o.year }}{% else %}{{ last_o.batch }} batch{% endif %}{%- endcapture -%}
+<td data-label="Years">{%- if y_first == y_last -%}{{ y_first }}{%- else -%}{{ y_last }} to {{ y_first }}{%- endif -%}</td>
 <td data-label="Offerings"><div class="tc-chips">
 {%- for o in c.offerings -%}
-{%- capture olabel -%}{% if o.term %}{{ o.term }} {% endif %}{{ o.year }}{% if o.level %} · {{ o.level }}{% endif %}{% if o.institution %} · {{ o.institution }}{% endif %}{%- endcapture -%}
+{%- capture olabel -%}{% if o.batch %}{{ o.batch }} batch{% if o.sem %} · Sem {{ o.sem }}{% endif %}{% else %}{% if o.term %}{{ o.term }} {% endif %}{{ o.year }}{% endif %}{% if o.level %} · {{ o.level }}{% endif %}{% if o.institution %} · {{ o.institution }}{% endif %}{%- endcapture -%}
 {%- if o.page -%}<a class="tc-chip{% if o.upcoming %} tc-chip-soon{% endif %}" href="{{ o.page | relative_url }}">{{ olabel }}</a>
 {%- elsif o.materials -%}<a class="tc-chip" href="#tc-mat-{{ c.id }}">{{ olabel }}</a>
 {%- else -%}<span class="tc-chip tc-chip-plain">{{ olabel }}</span>{%- endif -%}
@@ -92,7 +94,7 @@
 
 <section id="tc-materials" class="tc-section">
 <h2 class="tc-h2">Handouts</h2>
-<p class="tc-muted tc-small">Lecture notes, slides and lab manuals as PDFs, grouped by course. Notes from earlier courses are being digitised and will be added here.</p>
+<p class="tc-muted tc-small">Lecture notes, slides and lab manuals as PDFs, grouped by course.</p>
 <div class="tc-mat-grid">
 {%- for c in T.courses -%}
 {%- for o in c.offerings -%}
@@ -122,7 +124,6 @@
 <div class="tc-btns"><a class="tc-btn tc-btn-primary" href="{{ r.url }}" target="_blank" rel="noopener noreferrer">{{ r.button | default: 'Open' }} →</a></div>
 </article>
 {%- endfor -%}
-<p class="tc-muted tc-small">More resources (reading recommendations, software, revision material) are coming soon.</p>
 </section>
 </div>
 <script src="{{ '/assets/teaching/teaching.js' | relative_url }}" defer></script>
