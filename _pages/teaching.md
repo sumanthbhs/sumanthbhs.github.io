@@ -2,7 +2,7 @@
 layout: page
 permalink: /teaching/
 title: teaching
-description: Courses, lecture notes, and material for students.
+description: Notes, slides, visual tools and other resources for my courses
 nav: true
 nav_order: 3
 ---
