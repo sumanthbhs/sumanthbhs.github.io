@@ -27,7 +27,6 @@ layout: default
 <nav class="tc-jump tc-jump-course" aria-label="On this page">
 <a href="#about">About</a>
 <a href="#announcements">Announcements</a>
-<a href="#logistics">Logistics</a>
 <a href="#syllabus">Syllabus</a>
 <a href="#schedule">Lectures{% if n_lec > 0 %} ({{ n_lec }}){% endif %}</a>
 <a href="#assessment">Assessment</a>
@@ -52,18 +51,6 @@ layout: default
 {%- else -%}
 <p class="tc-muted">No announcements yet.</p>
 {%- endif -%}
-</section>
-
-<section id="logistics" class="tc-section">
-<h2 class="tc-h2">Logistics</h2>
-<dl class="tc-facts">
-<div><dt>Instructor</dt><dd>{{ page.instructor | default: tba }}</dd></div>
-<div><dt>Classes</dt><dd>{{ page.classes | default: tba }}</dd></div>
-<div><dt>Venue</dt><dd>{{ page.venue | default: tba }}</dd></div>
-<div><dt>Office hours</dt><dd>{{ page.office_hours | default: tba }}</dd></div>
-{%- if page.teaching_assistants -%}<div><dt>Teaching assistants</dt><dd>{{ page.teaching_assistants }}</dd></div>{%- endif -%}
-<div><dt>Contact</dt><dd>{{ page.contact | default: 'By email; the address is on the <a href="/">about page</a>.' }}</dd></div>
-</dl>
 </section>
 
 <section id="syllabus" class="tc-section">

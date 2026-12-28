@@ -14,11 +14,6 @@ programme:
 credits:
 status: upcoming # remove this line once classes start
 
-instructor: Dr. Sumanth Bharadwaj H. S.
-classes: # e.g. Mon, Wed 10:00–11:00
-venue:
-office_hours:
-
 # Newest first. `text` can use Markdown and $math$.
 announcements:
   # - date: 2027-01-05
