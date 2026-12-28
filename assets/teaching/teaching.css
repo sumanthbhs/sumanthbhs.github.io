@@ -104,3 +104,9 @@ a.tc-course-name:hover { color: var(--global-theme-color); }
 .tc-h3 { font-size: 1.1rem; margin: 1.25rem 0 0.35rem; }
 .tc-unit-visual { margin-top: 0.35rem; align-items: center; }
 .tc-further li { margin-bottom: 0.6rem; }
+.tc-hw { margin-top: 0.35rem; font-size: 0.92rem; }
+.tc-hw-label { font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--global-theme-color); }
+.tc-hw ol { margin: 0.15rem 0 0 1.1rem; padding: 0; }
+.tc-chip-hw { border-color: var(--global-theme-color); }
+.tc-week-table tr.tc-week-now td { background: color-mix(in srgb, var(--global-theme-color) 10%, transparent); }
+.tc-week-table tr.tc-week-now td:first-child { font-weight: 700; }

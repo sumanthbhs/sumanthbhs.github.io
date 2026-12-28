@@ -27,3 +27,13 @@
   input.addEventListener("input", apply);
   if (location.hash.indexOf("#q=") === 0) { input.value = decodeURIComponent(location.hash.slice(3)); apply(); }
 })();
+
+// Course pages: mark the current week in the week-by-week table.
+(function () {
+  var now = Date.now() / 1000;
+  var rows = document.querySelectorAll("tr[data-wk-from]");
+  Array.prototype.forEach.call(rows, function (r) {
+    var a = +r.getAttribute("data-wk-from"), b = +r.getAttribute("data-wk-to");
+    if (now >= a && now < b) r.classList.add("tc-week-now");
+  });
+})();

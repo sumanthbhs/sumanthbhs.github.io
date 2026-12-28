@@ -61,26 +61,29 @@ outcomes:
   - "Analyze the performance of machine learning models using standard evaluation metrics and validation techniques."
   - "Select and apply suitable machine learning techniques to model moderately complex real-world problems with justified choices."
 
-# Week-by-week plan, filled in as the semester goes.
+# Monday of week 1 (YYYY-MM-DD). With it set, the page works out each week's dates and
+# highlights the current week.
+start:
+
+# Week by week. Write `planned` at the start of the semester; at the end of each week, write
+# what was actually taught in `covered`. Only `week` is needed.
 weeks:
   # - week: 1
-  #   dates: 5–9 Jan
-  #   topic: ...
-  #   reading: Chapter 1
-  #   due: Practice set 1
+  #   planned: Vector spaces and subspaces
+  #   covered: Vector spaces; subspaces of R^3
 
-# One item per lecture, in order. Every field except `topic` is optional.
-# Put PDFs in assets/pdf/ and link them as /assets/pdf/<file>.pdf
+# Lectures. Files dropped in assets/courses/machine-learning-1/ (named L03_notes.pdf,
+# L03_slides.pdf, L03_homework.pdf and so on) are listed under their lecture by themselves.
+# Add an entry here only to give a lecture a topic, a date or homework problems.
+# Write maths between $ signs, e.g. "Find the rank of $A = \begin{pmatrix}1&2\\2&4\end{pmatrix}$."
 lectures:
-  # - date: 2027-01-06
-  #   topic: ...
-  #   notes: /assets/pdf/ml1-lecture-01.pdf
-  #   slides:
-  #   notebook: # link to a Jupyter / Colab notebook
-  #   practice:
-  #   video:
-  #   colab: https://colab.research.google.com/github/... # shows an "Open in Colab" button
-  #   reading: Chapter 1
+  # - n: 3
+  #   topic: Linear independence
+  #   date: 2027-01-08
+  #   homework:
+  #     - "Show that $(1,2,0)$, $(0,1,1)$ and $(1,0,1)$ are linearly independent."
+  #     - "Exercise 4.3, problems 2, 5 and 7"
+  #   video: https://...
 
 # Practice sets: problems first; add `solutions` after the tutorial.
 practice_sets:

@@ -3,7 +3,7 @@ layout: default
 ---
 {%- comment -%}
   Course page. All content comes from the front matter of a file in _teachings/.
-  Empty fields show as "to be announced", so a page can go up before the details are known.
+  A section with nothing in it is left out of the page.
 {%- endcomment -%}
 {%- capture tba -%}<span class="tc-tba">To be announced</span>{%- endcapture -%}
 {%- assign n_lec = page.lectures | size -%}
@@ -26,40 +26,60 @@ layout: default
 <div class="tc-banner">This course starts next semester. The schedule, notes and slides will appear on this page as the course runs.</div>
 {%- endif -%}
 
+{%- comment -%} Files dropped in assets/courses/<course_id>/ are listed automatically. {%- endcomment -%}
+{%- assign files_dir = 'assets/courses/' | append: page.course_id | append: '/' -%}
+{%- comment -%} Jupyter notebooks are turned into pages by the site's notebook plugin, so they are looked up there. {%- endcomment -%}
+{%- assign sfiles = site.static_files | where_exp: "f", "f.path contains files_dir" -%}
+{%- assign nbfiles = site.pages | where_exp: "f", "f.path contains files_dir" | where_exp: "f", "f.name contains '.ipynb'" -%}
+{%- assign cfiles = sfiles | concat: nbfiles | sort: "name" -%}
+{%- assign lec_max = 0 -%}
+{%- assign n_other = 0 -%}
+{%- for f in cfiles -%}
+  {%- if f.name == 'README.md' -%}{%- continue -%}{%- endif -%}
+  {%- assign c0 = f.name | slice: 0 | upcase -%}{%- assign c12 = f.name | slice: 1, 2 -%}{%- assign c3 = f.name | slice: 3 -%}
+  {%- assign ni = c12 | plus: 0 -%}{%- capture back -%}{{ ni | prepend: '0' | slice: -2, 2 }}{%- endcapture -%}
+  {%- if c0 == 'L' and c3 == '_' and back == c12 and ni > 0 -%}
+    {%- if ni > lec_max -%}{%- assign lec_max = ni -%}{%- endif -%}
+  {%- else -%}{%- assign n_other = n_other | plus: 1 -%}{%- endif -%}
+{%- endfor -%}
+{%- for l in page.lectures -%}{%- assign ln = l.n | default: forloop.index | plus: 0 -%}{%- if ln > lec_max -%}{%- assign lec_max = ln -%}{%- endif -%}{%- endfor -%}
+{%- assign has_lec = false -%}{%- if lec_max > 0 or n_other > 0 -%}{%- assign has_lec = true -%}{%- endif -%}
+{%- assign body = content | strip -%}
+{%- assign has_formulas = false -%}{%- for u in page.units -%}{%- if u.formula_sheet -%}{%- assign has_formulas = true -%}{%- endif -%}{%- endfor -%}
 <nav class="tc-jump tc-jump-course" aria-label="On this page">
-<a href="#about">About</a>
-<a href="#announcements">Announcements</a>
-<a href="#syllabus">Syllabus</a>
-<a href="#plan">Weekly plan</a>
-<a href="#schedule">Lectures{% if n_lec > 0 %} ({{ n_lec }}){% endif %}</a>
-<a href="#formulas">Formula sheets</a>
-<a href="#practice">Practice sets</a>
-<a href="#papers">Past papers</a>
-<a href="#assessment">Assessment</a>
-<a href="#books">Books</a>
-<a href="#further">Further reading</a>
-<a href="#resources">Resources</a>
+{%- if body != "" -%}<a href="#about">About</a>{%- endif -%}
+{%- if page.announcements.size > 0 -%}<a href="#announcements">Announcements</a>{%- endif -%}
+{%- if page.units.size > 0 -%}<a href="#syllabus">Syllabus</a>{%- endif -%}
+{%- if page.weeks.size > 0 -%}<a href="#plan">Weekly plan</a>{%- endif -%}
+{%- if has_lec -%}<a href="#schedule">Lectures</a>{%- endif -%}
+{%- if has_formulas -%}<a href="#formulas">Formula sheets</a>{%- endif -%}
+{%- if page.practice_sets.size > 0 -%}<a href="#practice">Practice sets</a>{%- endif -%}
+{%- if page.papers.size > 0 -%}<a href="#papers">Past papers</a>{%- endif -%}
+{%- if page.assessment.size > 0 -%}<a href="#assessment">Assessment</a>{%- endif -%}
+{%- if page.books.size > 0 -%}<a href="#books">Books</a>{%- endif -%}
+{%- if page.further -%}<a href="#further">Further reading</a>{%- endif -%}
+{%- if page.resources.size > 0 -%}<a href="#resources">Resources</a>{%- endif -%}
 </nav>
 
+{%- if body != "" -%}
 <section id="about" class="tc-section">
 <h2 class="tc-h2">About the course</h2>
-{%- assign body = content | strip -%}
-{%- if body != "" -%}{{ content }}{%- else -%}<p>{{ tba }}</p>{%- endif -%}
+{{ content }}
 </section>
+{%- endif -%}
 
+{%- if page.announcements.size > 0 -%}
 <section id="announcements" class="tc-section">
 <h2 class="tc-h2">Announcements</h2>
-{%- if page.announcements and page.announcements.size > 0 -%}
 <ul class="tc-ann">
 {%- for a in page.announcements -%}
 <li><span class="tc-date">{{ a.date | date: "%d %b %Y" }}</span> {{ a.text | markdownify | remove: '<p>' | remove: '</p>' }}</li>
 {%- endfor -%}
 </ul>
-{%- else -%}
-<p class="tc-muted">No announcements yet.</p>
-{%- endif -%}
 </section>
+{%- endif -%}
 
+{%- if page.units.size > 0 -%}
 <section id="syllabus" class="tc-section">
 <h2 class="tc-h2">Syllabus</h2>
 {%- if page.units and page.units.size > 0 -%}
@@ -73,8 +93,6 @@ layout: default
 {%- if u.visual -%}<div class="tc-chips tc-unit-visual"><span class="tc-muted tc-small">VisualMath:</span>{%- for v in u.visual -%}<a class="tc-chip" href="{{ site.data.teaching.visual_base }}{{ v.id }}" target="_blank" rel="noopener">{{ v.title }}</a>{%- endfor -%}</div>{%- endif -%}</li>
 {%- endfor -%}
 </ol>
-{%- else -%}
-<p>{{ tba }}</p>
 {%- endif -%}
 {%- if page.outcomes -%}
 <h3 class="tc-h3">Course outcomes</h3>
@@ -82,39 +100,63 @@ layout: default
 <ol class="tc-units">{%- for o in page.outcomes -%}<li>{{ o }}</li>{%- endfor -%}</ol>
 {%- endif -%}
 </section>
-
-<section id="plan" class="tc-section">
-<h2 class="tc-h2">Week-by-week plan</h2>
-<div class="tc-table-wrap">
-<table class="tc-table">
-<thead><tr><th>Week</th><th>Dates</th><th>Topic</th><th>Reading</th><th>Due</th></tr></thead>
-<tbody>
-{%- if page.weeks and page.weeks.size > 0 -%}
-{%- for w in page.weeks -%}
-<tr><td data-label="Week">{{ w.week | default: forloop.index }}</td><td data-label="Dates">{{ w.dates }}</td><td data-label="Topic">{{ w.topic | default: toadd }}</td><td data-label="Reading">{{ w.reading }}</td><td data-label="Due">{{ w.due }}</td></tr>
-{%- endfor -%}
-{%- else -%}
-<tr><td data-label="Week">1</td><td data-label="Dates">{{ toadd }}</td><td data-label="Topic">{{ toadd }}</td><td data-label="Reading"></td><td data-label="Due"></td></tr>
 {%- endif -%}
+
+{%- if page.weeks.size > 0 -%}
+<section id="plan" class="tc-section">
+<h2 class="tc-h2">Week by week</h2>
+<p class="tc-muted tc-small">What was covered each week, filled in at the end of the week. The plan is shown alongside in grey.</p>
+{%- if page.start -%}{%- assign s0 = page.start | date: "%s" | plus: 0 -%}{%- endif -%}
+<div class="tc-table-wrap">
+<table class="tc-table tc-week-table">
+<thead><tr><th>Week</th>{% if page.start %}<th>Dates</th>{% endif %}<th>Covered</th><th>Planned</th></tr></thead>
+<tbody>
+{%- for w in page.weeks -%}
+{%- assign wk = w.week | default: forloop.index | plus: 0 -%}
+{%- if page.start -%}{%- assign wf = wk | minus: 1 | times: 604800 | plus: s0 -%}{%- assign wt = wf | plus: 345600 -%}{%- assign wend = wf | plus: 604800 -%}{%- endif -%}
+<tr{% if page.start %} data-wk-from="{{ wf }}" data-wk-to="{{ wend }}"{% endif %}><td data-label="Week">{{ wk }}</td>
+{%- if page.start -%}<td data-label="Dates">{{ wf | date: "%-d %b" }} – {{ wt | date: "%-d %b" }}</td>{%- endif -%}
+<td data-label="Covered">{{ w.covered }}</td>
+<td data-label="Planned" class="tc-muted">{{ w.planned }}</td></tr>
+{%- endfor -%}
 </tbody>
 </table>
 </div>
-<p class="tc-muted tc-small">Filled in week by week as the semester goes.</p>
 </section>
+{%- endif -%}
 
+{%- if has_lec -%}
 <section id="schedule" class="tc-section">
 <h2 class="tc-h2">Lectures</h2>
-{%- if n_lec > 0 -%}
+{%- if lec_max > 0 -%}
 <div class="tc-table-wrap">
 <table class="tc-table tc-lec-table">
-<thead><tr><th>#</th><th>Date</th><th>Topic</th><th>Material</th></tr></thead>
+<thead><tr><th>#</th><th>Topic and homework</th><th>Material</th></tr></thead>
 <tbody>
-{%- for l in page.lectures -%}
+{%- for n in (1..lec_max) -%}
+{%- capture nn -%}{{ n | prepend: '0' | slice: -2, 2 }}{%- endcapture -%}
+{%- assign l = nil -%}
+{%- for x in page.lectures -%}{%- assign xn = x.n | default: forloop.index | plus: 0 -%}{%- if xn == n -%}{%- assign l = x -%}{%- endif -%}{%- endfor -%}
+{%- assign nf = 0 -%}{%- for f in cfiles -%}{%- assign fu = f.name | slice: 0 | upcase -%}{%- if fu == 'L' and f.name contains '_' -%}{%- assign fnn = f.name | slice: 1, 2 -%}{%- assign f3 = f.name | slice: 3 -%}{%- if fnn == nn and f3 == '_' -%}{%- assign nf = nf | plus: 1 -%}{%- endif -%}{%- endif -%}{%- endfor -%}
+{%- if l == nil and nf == 0 -%}{%- continue -%}{%- endif -%}
 <tr>
-<td data-label="#">{{ forloop.index }}</td>
-<td data-label="Date">{%- if l.date -%}{{ l.date | date: "%a %d %b" }}{%- else -%}<span class="tc-muted">TBA</span>{%- endif -%}</td>
-<td data-label="Topic"><strong>{{ l.topic }}</strong>{%- if l.reading -%}<div class="tc-muted tc-small">Reading: {{ l.reading }}</div>{%- endif -%}</td>
+<td data-label="#">{{ n }}</td>
+<td data-label="Topic">{%- if l.topic -%}<strong>{{ l.topic }}</strong>{%- endif -%}{%- if l.date -%} <span class="tc-muted tc-small">· {{ l.date | date: "%a %d %b" }}</span>{%- endif -%}
+{%- if l.reading -%}<div class="tc-muted tc-small">Reading: {{ l.reading }}</div>{%- endif -%}
+{%- if l.homework.size > 0 -%}<div class="tc-hw"><span class="tc-hw-label">Homework</span><ol>{%- for h in l.homework -%}<li>{{ h }}</li>{%- endfor -%}</ol></div>{%- endif -%}</td>
 <td data-label="Material"><div class="tc-chips">
+{%- for f in cfiles -%}
+{%- assign fu = f.name | slice: 0 | upcase -%}{%- assign fnn = f.name | slice: 1, 2 -%}{%- assign f3 = f.name | slice: 3 -%}
+{%- if fu == 'L' and fnn == nn and f3 == '_' -%}
+{%- assign ext = f.name | split: '.' | last | downcase -%}
+{%- assign kind = f.name | slice: 4, 200 | split: '.' | first -%}
+{%- assign kd = kind | downcase -%}
+{%- capture flabel -%}{%- if ext == 'ipynb' -%}Notebook{%- else -%}{{ kind | replace: '_', ' ' | replace: '-', ' ' | capitalize }}{%- endif -%}{%- endcapture -%}
+{%- assign p0 = f.path | slice: 0 -%}{%- if p0 == '/' -%}{%- assign rel = f.path | slice: 1, 500 -%}{%- else -%}{%- assign rel = f.path -%}{%- endif -%}
+<a class="tc-chip{% if kd contains 'homework' %} tc-chip-hw{% endif %}" href="{% if ext == 'ipynb' %}{{ f.url | relative_url }}{% else %}{{ f.path | relative_url }}{% endif %}" target="_blank" rel="noopener">{{ flabel }}</a>
+{%- if ext == 'ipynb' -%}<a class="tc-chip" href="https://colab.research.google.com/github/{{ site.data.teaching.repo | default: 'sumanthbhs/sumanthbhs.github.io' }}/blob/main/{{ rel }}" target="_blank" rel="noopener">Open in Colab</a>{%- endif -%}
+{%- endif -%}
+{%- endfor -%}
 {%- if l.notes -%}<a class="tc-chip" href="{{ l.notes | relative_url }}" target="_blank" rel="noopener">Notes</a>{%- endif -%}
 {%- if l.slides -%}<a class="tc-chip" href="{{ l.slides | relative_url }}" target="_blank" rel="noopener">Slides</a>{%- endif -%}
 {%- if l.notebook -%}<a class="tc-chip" href="{{ l.notebook | relative_url }}" target="_blank" rel="noopener">Notebook</a>{%- endif -%}
@@ -128,49 +170,57 @@ layout: default
 </tbody>
 </table>
 </div>
-{%- else -%}
-<p class="tc-muted">Lectures will be listed here as the course runs, each with its notes, slides and practice problems.</p>
+{%- endif -%}
+{%- if n_other > 0 -%}
+<h3 class="tc-h3">Other files</h3>
+<ul class="tc-mat-list">
+{%- for f in cfiles -%}
+{%- if f.name == 'README.md' -%}{%- continue -%}{%- endif -%}
+{%- assign c0 = f.name | slice: 0 | upcase -%}{%- assign c12 = f.name | slice: 1, 2 -%}{%- assign c3 = f.name | slice: 3 -%}
+{%- assign ni = c12 | plus: 0 -%}{%- capture back -%}{{ ni | prepend: '0' | slice: -2, 2 }}{%- endcapture -%}
+{%- unless c0 == 'L' and c3 == '_' and back == c12 and ni > 0 -%}
+{%- assign oext = f.name | split: '.' | last -%}{%- assign obase = f.name | split: '.' | first -%}
+<li><a href="{% if oext == 'ipynb' %}{{ f.url | relative_url }}{% else %}{{ f.path | relative_url }}{% endif %}" target="_blank" rel="noopener">{{ obase | replace: '_', ' ' | replace: '-', ' ' }}</a> <span class="tc-muted tc-small">{{ oext | upcase }}</span></li>
+{%- endunless -%}
+{%- endfor -%}
+</ul>
 {%- endif -%}
 </section>
+{%- endif -%}
 
+{%- if has_formulas -%}
 <section id="formulas" class="tc-section">
 <h2 class="tc-h2">Formula sheets</h2>
 <p class="tc-muted tc-small">One page per unit: each formula with when to use it.</p>
-{%- if page.units and page.units.size > 0 -%}
 <ul class="tc-mat-list">
-{%- for u in page.units -%}
-<li>{%- if u.formula_sheet -%}<a href="{{ u.formula_sheet | relative_url }}" target="_blank" rel="noopener">{{ u.title }}</a> <span class="tc-muted tc-small">PDF</span>{%- else -%}{{ u.title }}: {{ toadd }}{%- endif -%}</li>
-{%- endfor -%}
+{%- for u in page.units -%}{%- if u.formula_sheet -%}
+<li><a href="{{ u.formula_sheet | relative_url }}" target="_blank" rel="noopener">{{ u.title }}</a> <span class="tc-muted tc-small">PDF</span></li>
+{%- endif -%}{%- endfor -%}
 </ul>
-{%- else -%}
-<p>{{ toadd }}</p>
-{%- endif -%}
 </section>
+{%- endif -%}
 
+{%- if page.practice_sets.size > 0 -%}
 <section id="practice" class="tc-section">
 <h2 class="tc-h2">Practice sets</h2>
-<p class="tc-muted tc-small">Problems for each unit. Worked solutions, with every step shown, are posted after the tutorial.</p>
-{%- if page.practice_sets and page.practice_sets.size > 0 -%}
 <div class="tc-table-wrap">
 <table class="tc-table">
 <thead><tr><th>Set</th><th>Problems</th><th>Worked solutions</th></tr></thead>
 <tbody>
 {%- for ps in page.practice_sets -%}
 <tr><td data-label="Set">{{ ps.title }}</td>
-<td data-label="Problems">{%- if ps.problems -%}<a class="tc-chip" href="{{ ps.problems | relative_url }}" target="_blank" rel="noopener">Problems</a>{%- else -%}{{ toadd }}{%- endif -%}</td>
-<td data-label="Worked solutions">{%- if ps.solutions -%}<a class="tc-chip" href="{{ ps.solutions | relative_url }}" target="_blank" rel="noopener">Solutions</a>{%- else -%}<span class="tc-muted">After the tutorial</span>{%- endif -%}</td></tr>
+<td data-label="Problems">{%- if ps.problems -%}<a class="tc-chip" href="{{ ps.problems | relative_url }}" target="_blank" rel="noopener">Problems</a>{%- endif -%}</td>
+<td data-label="Worked solutions">{%- if ps.solutions -%}<a class="tc-chip" href="{{ ps.solutions | relative_url }}" target="_blank" rel="noopener">Solutions</a>{%- endif -%}</td></tr>
 {%- endfor -%}
 </tbody>
 </table>
 </div>
-{%- else -%}
-<p>{{ toadd }}</p>
-{%- endif -%}
 </section>
+{%- endif -%}
 
+{%- if page.papers.size > 0 -%}
 <section id="papers" class="tc-section">
 <h2 class="tc-h2">Past question papers</h2>
-{%- if page.papers and page.papers.size > 0 -%}
 <div class="tc-table-wrap">
 <table class="tc-table">
 <thead><tr><th>Year</th><th>Exam</th><th>Paper</th></tr></thead>
@@ -181,14 +231,12 @@ layout: default
 </tbody>
 </table>
 </div>
-{%- else -%}
-<p>{{ toadd }}</p>
-{%- endif -%}
 </section>
+{%- endif -%}
 
+{%- if page.assessment.size > 0 -%}
 <section id="assessment" class="tc-section">
 <h2 class="tc-h2">Assessment</h2>
-{%- if page.assessment and page.assessment.size > 0 -%}
 <div class="tc-table-wrap">
 <table class="tc-table">
 <thead><tr><th>Component</th><th>Weight</th><th>Details</th></tr></thead>
@@ -199,11 +247,10 @@ layout: default
 </tbody>
 </table>
 </div>
-{%- else -%}
-<p>{{ tba }}</p>
-{%- endif -%}
 </section>
+{%- endif -%}
 
+{%- if page.books.size > 0 -%}
 <section id="books" class="tc-section">
 <h2 class="tc-h2">Books</h2>
 {%- if page.books and page.books.size > 0 -%}
@@ -212,11 +259,11 @@ layout: default
 <li>{%- if b.authors -%}{{ b.authors }}{% if b.year %} ({{ b.year }}){% endif %}, {% endif -%}<em>{{ b.title }}</em>{%- if b.edition -%}, {{ b.edition }} ed.{%- endif -%}{%- if b.publisher -%}, {{ b.publisher }}{%- endif -%}.{%- if b.note -%} <span class="tc-pill tc-pill-soon">{{ b.note }}</span>{%- endif -%}</li>
 {%- endfor -%}
 </ul>
-{%- else -%}
-<p>{{ tba }}</p>
 {%- endif -%}
 </section>
+{%- endif -%}
 
+{%- if page.further -%}
 <section id="further" class="tc-section">
 <h2 class="tc-h2">Further reading and free courses</h2>
 {%- if page.further -%}
@@ -237,11 +284,11 @@ layout: default
 {%- endfor -%}
 </ul>
 {%- endif -%}
-{%- else -%}
-<p class="tc-muted">None yet.</p>
 {%- endif -%}
 </section>
+{%- endif -%}
 
+{%- if page.resources.size > 0 -%}
 <section id="resources" class="tc-section">
 <h2 class="tc-h2">Resources</h2>
 {%- if page.resources and page.resources.size > 0 -%}
@@ -250,10 +297,10 @@ layout: default
 <li><a href="{{ r.url | relative_url }}" target="_blank" rel="noopener">{{ r.title }}</a>{%- if r.note -%}: {{ r.note }}{%- endif -%}</li>
 {%- endfor -%}
 </ul>
-{%- else -%}
-<p class="tc-muted">None yet.</p>
 {%- endif -%}
 </section>
+{%- endif -%}
 
 <p class="tc-back"><a href="{{ '/teaching/' | relative_url }}">← All teaching</a></p>
 </div>
+<script src="{{ '/assets/teaching/teaching.js' | relative_url }}" defer></script>
