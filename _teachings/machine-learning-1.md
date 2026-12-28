@@ -12,6 +12,7 @@ code: MTE561A
 term: 2026-27, even semester
 programme: "M.Sc. (Mathematics), core elective"
 credits: 4
+total_hours: 60
 ltp: "3:1:0"
 status: upcoming # remove this line once classes start
 

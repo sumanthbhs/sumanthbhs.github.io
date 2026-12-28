@@ -12,6 +12,7 @@ code: MTF111B
 term: 2026-27, even semester
 programme: "B.Tech, common to all programmes"
 credits: 4
+total_hours: 60
 ltp: "3:2:0"
 status: upcoming # remove this line once classes start
 
