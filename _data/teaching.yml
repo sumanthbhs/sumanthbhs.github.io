@@ -15,14 +15,13 @@
 now:
   label: Next semester
   term: 2026-27, even semester
-  note: Class timings and the lecture schedule will be added once the timetable is out.
   courses:
     - engineering-mathematics-2
     - machine-learning-1
 
-# Courses, newest first. Each offering: either `year` (academic year) with an optional `term`, or
-# `batch` (year the batch joined) with an optional `sem`; then level (UG or PG), institution
-# (left out for RUAS), and optionally `materials` and `page`.
+# Courses, newest first, one entry per course name. Each offering: academic `year`, `term`
+# (Odd or Even semester), `level` (programme), the offering's `code`, `institution` where it
+# was taught elsewhere, and optionally `materials` and `page`.
 courses:
   - id: engineering-mathematics-2
     title: Engineering Mathematics – 2
@@ -30,15 +29,35 @@ courses:
     blurb: Vector spaces, vector algebra, vector calculus and numerical methods (all B.Tech programmes).
     offerings:
       - year: "2026-27"
-        term: Even semester
-        level: UG
+        term: Even
+        level: B.Tech
         code: MTF111B
         page: /teaching/engineering-mathematics-2/
         upcoming: true
+      - year: "2025-26"
+        term: Even
+        level: B.Tech
+        code: MTF111B
+      - year: "2024-25"
+        term: Even
+        level: B.Tech
+        code: MTF111B
+      - year: "2023-24"
+        term: Even
+        level: B.Tech
+        code: MTF111A
+      - year: "2022-23"
+        term: Even
+        level: B.Tech
+        code: MTB102A
       - year: "2019-20"
-        level: UG
+        term: Even
+        level: B.Tech
+        code: 19MHB110A
       - year: "2017-18"
-        level: UG
+        term: Even
+        level: B.Tech
+        code: BSC104A
       - year: "2014-15"
         level: UG
         institution: Bangalore University / UVCE
@@ -48,50 +67,74 @@ courses:
     code: MTE561A
     blurb: Regression, classification, supervised and unsupervised learning (M.Sc. Mathematics).
     offerings:
-      - batch: 2026
-        sem: 2
-        level: PG
+      - year: "2026-27"
+        term: Even
+        level: M.Sc.
         code: MTE561A
         page: /teaching/machine-learning-1/
         upcoming: true
-      - batch: 2024
-        sem: 3
-        level: PG
-      - batch: 2023
-        sem: 3
-        level: PG
+      - year: "2025-26"
+        term: Odd
+        level: M.Sc.
+        code: MTE631A
+      - year: "2024-25"
+        term: Odd
+        level: M.Sc.
+        code: MTE631A
 
-  - id: deep-learning-ml2
-    title: Deep Learning (Machine Learning – 2)
-    code:
+  - id: machine-learning-2
+    title: Machine Learning – 2 (Deep Learning)
+    code: MTE641A
     offerings:
-      - batch: 2024
-        sem: 4
-        level: PG
-      - batch: 2023
-        sem: 4
-        level: PG
+      - year: "2025-26"
+        term: Even
+        level: M.Sc.
+        code: MTE641A
+      - year: "2024-25"
+        term: Even
+        level: M.Sc.
+        code: MTE641A
 
   - id: engineering-mathematics-1
     title: Engineering Mathematics – 1
     code: MTF101B
     offerings:
       - year: "2026-27"
-        term: Odd semester
-        level: UG
+        term: Odd
+        level: B.Tech
         code: MTF101B
         materials:
           - title: Lecture notes
             url: /assets/pdf/engineering-mathematics-1-notes.pdf
             pages: 145
+      - year: "2025-26"
+        term: Odd
+        level: B.Tech
+        code: MTF101B
+      - year: "2024-25"
+        term: Odd
+        level: B.Tech
+        code: MTF101B
+      - year: "2023-24"
+        term: Odd
+        level: B.Tech
+        code: MTF101A
       - year: "2022-23"
-        level: UG
+        term: Odd
+        level: B.Tech
+        code: MTB101A
       - year: "2020-21"
-        level: UG
+        term: Odd
+        level: B.Tech
+        code: 20MTB101A
       - year: "2018-19"
-        level: UG
+        term: Odd
+        level: B.Tech
+        code: 18BSC101A
       - year: "2017-18"
-        level: UG
+        term: Odd
+        level: B.Tech
+        code: BSC101A
       - year: "2014-15"
         level: UG
         institution: Bangalore University / UVCE
@@ -104,7 +147,8 @@ courses:
     code: MTF105A
     offerings:
       - year: "2026-27"
-        term: Odd semester
+        term: Odd
+        level: B.Tech
         code: MTF105A
         materials:
           - title: Theory notes
@@ -125,150 +169,233 @@ courses:
     code: MTC555A
     offerings:
       - year: "2026-27"
-        term: Odd semester
+        term: Odd
+        level: M.Sc.
         code: MTC555A
 
-  - id: linear-algebra
-    title: Linear Algebra
-    code:
+  - id: real-analysis-1
+    title: Real Analysis 1
+    code: MTC311A
     offerings:
-      - batch: 2023
-        level: PG
-      - batch: 2022
-        level: PG
+      - year: "2024-25"
+        term: Odd
+        level: B.Sc.
+        code: MTC311A
 
   - id: abstract-algebra
     title: Abstract Algebra
-    code:
+    code: MTC222A
     offerings:
+      - year: "2023-24"
+        term: Even
+        level: B.Sc.
+        code: MTC222A / 18MPE334A
       - year: "2022-23"
-        level: UG
+        term: Even
+        level: B.Sc.
+        code: 18MPE334A
       - year: "2018-19"
-        level: PG
+        term: Even
+        level: M.Sc.
+        code: MTM506A
+
+  - id: linear-algebra
+    title: Linear Algebra
+    code: MTC511A
+    offerings:
+      - year: "2023-24"
+        term: Odd
+        level: M.Sc.
+        code: MTC511A
+      - year: "2022-23"
+        term: Odd
+        level: M.Sc.
+        code: MTC511A
 
   - id: discrete-mathematics-laboratory
     title: Discrete Mathematics Laboratory
-    code:
+    code: 18MPL333A
     offerings:
+      - year: "2023-24"
+        term: Odd
+        level: B.Sc.
+        code: 18MPL333A
       - year: "2022-23"
-        level: UG
-
-  - id: mathematical-analysis
-    title: Mathematical Analysis
-    code:
-    offerings:
-      - year: "2021-22"
-        level: UG
-      - year: "2020-21"
-        level: UG
-      - year: "2019-20"
-        level: PG
-      - year: "2018-19"
-        level: PG
-
-  - id: discrete-mathematics
-    title: Discrete Mathematics
-    code:
-    offerings:
-      - year: "2021-22"
-        level: UG
-      - year: "2017-18"
-        level: PG
-
-  - id: engineering-mathematics-4
-    title: Engineering Mathematics – 4
-    code:
-    offerings:
-      - year: "2021-22"
-        level: UG
-      - year: "2020-21"
-        level: UG
-      - year: "2019-20"
-        level: UG
-      - year: "2018-19"
-        level: UG
-      - year: "2014-15"
-        level: UG
-        institution: Bangalore University / UVCE
-
-  - id: additional-mathematics
-    title: Additional Mathematics
-    code:
-    offerings:
-      - year: "2021-22"
-        level: UG
-
-  - id: complex-analysis
-    title: Complex Analysis
-    code:
-    offerings:
-      - year: "2021-22"
-        level: PG
-      - year: "2020-21"
-        level: PG
-
-  - id: introduction-scientific-computing
-    title: Introduction to Scientific Computing
-    code:
-    offerings:
-      - year: "2020-21"
-        level: UG
-
-  - id: calculus-2
-    title: Calculus II
-    code:
-    offerings:
-      - year: "2019-20"
-        level: UG
+        term: Odd
+        level: B.Sc.
+        code: 18MPL332A
 
   - id: engineering-mathematics-3
     title: Engineering Mathematics – 3
-    code:
+    code: MTB201A
     offerings:
+      - year: "2023-24"
+        term: Odd
+        level: B.Tech
+        code: MTB201A
       - year: "2019-20"
-        level: UG
+        term: Odd
+        level: B.Tech
+        code: 19MHB201A
       - year: "2013"
         level: UG
         institution: NMIT
 
-  - id: calculus-1
-    title: Calculus I
-    code:
+  - id: engineering-mathematics-4
+    title: Engineering Mathematics – 4
+    code: 20MTB211A
     offerings:
+      - year: "2021-22"
+        term: Even
+        level: B.Tech
+        code: 20MTB211A / 19MHB211A
+      - year: "2020-21"
+        term: Even
+        level: B.Tech
+        code: 20MTB211A / 19MHB211A
       - year: "2018-19"
+        term: Even
+        level: B.Tech
+        code: BSC208A
+      - year: "2014-15"
         level: UG
+        institution: Bangalore University / UVCE
 
-  - id: introduction-python
-    title: Introduction to Python
-    code:
+  - id: complex-analysis
+    title: Complex Analysis
+    code: 19MTH521A
     offerings:
+      - year: "2021-22"
+        term: Even
+        level: M.Sc.
+        code: 19MTH521A
+      - year: "2020-21"
+        term: Even
+        level: M.Sc.
+        code: 19MTH521A
+
+  - id: mathematical-analysis
+    title: Mathematical Analysis
+    code: 18MPE331A
+    offerings:
+      - year: "2021-22"
+        term: Odd
+        level: B.Sc.
+        code: 18MPE331A
+      - year: "2020-21"
+        term: Odd
+        level: B.Sc.
+        code: 18MPE331A
+      - year: "2019-20"
+        term: Odd
+        level: M.Sc.
+        code: 19MTH513A
       - year: "2018-19"
-        level: UG
+        term: Odd
+        level: M.Sc.
+        code: MTM501
+
+  - id: discrete-mathematics
+    title: Discrete Mathematics
+    code: 20CSC202A
+    offerings:
+      - year: "2021-22"
+        term: Odd
+        level: B.Tech
+        code: 20CSC202A
+
+  - id: additional-mathematics-1
+    title: Additional Mathematics 1
+    code: 20MTB202A
+    offerings:
+      - year: "2021-22"
+        term: Odd
+        level: B.Tech
+        code: 20MTB202A
+
+  - id: introduction-scientific-programming
+    title: Introduction to Scientific Programming (laboratory)
+    code: 18MPL107A
+    offerings:
+      - year: "2020-21"
+        term: Odd
+        level: B.Sc.
+        code: 18MPL107A
+
+  - id: calculus-2
+    title: Calculus II
+    code: 18MPC113A
+    offerings:
+      - year: "2019-20"
+        term: Even
+        level: B.Sc.
+        code: 18MPC113A
 
   - id: applied-analysis
     title: Applied Analysis
-    code:
+    code: MAM505
+    offerings:
+      - year: "2019-20"
+        term: Odd
+        level: M.Sc.
+        code: MAM505
+
+  - id: introduction-python
+    title: Introduction to Python
+    code: 18MPL118A
     offerings:
       - year: "2018-19"
-        level: PG
+        term: Even
+        level: B.Sc.
+        code: 18MPL118A
+
+  - id: calculus-1
+    title: Calculus I
+    code: 18MPC103A
+    offerings:
+      - year: "2018-19"
+        term: Odd
+        level: B.Sc.
+        code: 18MPC103A
+
+  - id: real-analysis
+    title: Real Analysis
+    code: MTM504A
+    offerings:
+      - year: "2018-19"
+        term: Odd
+        level: M.Sc.
+        code: MTM504A
 
   - id: mathematics-for-chemists
     title: Mathematics for Chemists
-    code:
+    code: CHY505
     offerings:
       - year: "2017-18"
-        level: PG
+        term: Even
+        level: M.Sc. (Industrial Chemistry)
+        code: CHY505
+
+  - id: discrete-mathematics-optimization
+    title: Discrete Mathematics and Optimization Techniques
+    code: MAM501
+    offerings:
+      - year: "2017-18"
+        term: Even
+        level: M.Sc.
+        code: MAM501
 
   - id: ordinary-differential-equations
     title: Ordinary Differential Equations
-    code:
+    code: MTM503
     offerings:
       - year: "2017-18"
-        level: PG
+        term: Odd
+        level: M.Sc.
+        code: MTM503
 
   - id: introduction-latex
     title: Introduction to LaTeX (laboratory)
-    code:
     offerings:
       - year: "2014-15"
         level: PG
@@ -276,7 +403,6 @@ courses:
 
   - id: introduction-scilab
     title: Introduction to Scilab (laboratory)
-    code:
     offerings:
       - year: "2014-15"
         level: PG
@@ -284,7 +410,6 @@ courses:
 
   - id: introduction-maxima
     title: Introduction to Maxima (laboratory)
-    code:
     offerings:
       - year: "2014-15"
         level: PG
