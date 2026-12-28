@@ -151,6 +151,45 @@ books:
     publisher: "Wiley"
     note: recommended
 
+further:
+  books:
+    - title: "An Introduction to Statistical Learning with Applications in Python"
+      by: "James, Witten, Hastie, Tibshirani and Taylor"
+      url: https://www.statlearning.com/
+      note: "The course textbook, free as a PDF from the authors' site. Regression, classification, resampling, regularisation, trees, SVMs, deep learning, PCA and clustering, with Python labs."
+      units: "Units 1 to 3"
+    - title: "Mathematics for Machine Learning"
+      by: "Deisenroth, Faisal and Ong (Cambridge University Press)"
+      url: https://mml-book.github.io/
+      note: "Free PDF from the authors. The linear algebra, calculus, probability and optimisation behind regression, PCA, Gaussian mixtures and SVMs."
+      units: "Units 1 to 3"
+    - title: "Probabilistic Machine Learning: An Introduction"
+      by: "Kevin Murphy (MIT Press)"
+      url: https://probml.github.io/pml-book/book1.html
+      note: "Free draft PDF from the author's site. A deeper treatment of every topic in the course."
+      units: "Units 1 to 3"
+  courses:
+    - title: "Statistical Learning with Python"
+      by: "Stanford University"
+      url: https://www.statlearning.com/resources
+      note: "Free video course by the ISLP authors, chapter by chapter, with Python lab videos. Follows the textbook closely."
+      units: "Units 1 to 3"
+    - title: "Introduction to Machine Learning"
+      by: "Balaraman Ravindran, IIT Madras (NPTEL)"
+      url: https://nptel.ac.in/courses/106106139
+      note: "Free video course. Linear and logistic regression, bias and variance, perceptron, SVMs, neural networks, decision trees, ensembles, evaluation and clustering."
+      units: "Units 1 to 3"
+    - title: "CS229 Machine Learning"
+      by: "Andrew Ng, Stanford Engineering Everywhere"
+      url: https://see.stanford.edu/Course/CS229
+      note: "Full lecture videos with handouts. Linear and logistic regression, SVMs, neural networks, k-means, Gaussian mixtures and PCA, at a more mathematical level."
+      units: "Units 1 to 3"
+    - title: "18.065 Matrix Methods in Data Analysis, Signal Processing, and Machine Learning"
+      by: "Gilbert Strang, MIT OpenCourseWare"
+      url: https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/
+      note: "Free video lectures on least squares, the SVD, gradient descent and stochastic gradient descent, and neural networks with backpropagation."
+      units: "Units 1 and 2; the SVD lectures support PCA in Unit 3"
+
 resources:
   - title: VisualMath
     url: https://sumanthbhs.github.io/visualmath/

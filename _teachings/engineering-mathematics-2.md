@@ -145,6 +145,45 @@ books:
     publisher: "Khanna"
     note: recommended
 
+further:
+  books:
+    - title: "Calculus Volume 3"
+      by: "Gilbert Strang and Edwin Herman, OpenStax (Rice University)"
+      url: https://openstax.org/details/books/calculus-volume-3
+      note: "Free textbook. Chapter 2 covers vectors, dot and cross products, and cylindrical and spherical coordinates; Chapter 1 covers polar coordinates; Chapter 6 covers vector fields, line integrals, divergence and curl."
+      units: "Units 2 and 3"
+    - title: "Linear Algebra"
+      by: "Jim Hefferon"
+      url: https://joshua.smcvt.edu/linearalgebra/
+      note: "Free book under an open licence, with complete answers to all exercises. Vector spaces, basis and dimension, and linear maps."
+      units: "Unit 1"
+    - title: "Holistic Numerical Methods"
+      by: "University of South Florida"
+      url: https://nm.mathforcollege.com/
+      note: "Free open courseware with notes, videos and worked problems on Newton–Raphson, Gauss–Seidel, interpolation, regression and integration, including Simpson's 3/8 rule and Gauss quadrature."
+      units: "Unit 4"
+  courses:
+    - title: "18.06SC Linear Algebra"
+      by: "Gilbert Strang, MIT OpenCourseWare"
+      url: https://www.ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011
+      note: "Complete free video lectures. Vector spaces and subspaces, basis and dimension, the four fundamental subspaces, linear transformations, orthogonality and projections."
+      units: "Unit 1"
+    - title: "18.02SC Multivariable Calculus"
+      by: "MIT OpenCourseWare"
+      url: https://www.ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/
+      note: "Free lecture videos, notes and problems. Part A of Unit 1 covers vectors, determinants and planes; Unit 3 Part B covers vector fields, line integrals, gradient fields and curl."
+      units: "Units 2 and 3"
+    - title: "Numerical Methods for Engineers"
+      by: "Niket Kaisare, IIT Madras (NPTEL)"
+      url: https://nptel.ac.in/courses/127106019
+      note: "Free video course. Newton–Raphson, Gauss–Seidel, Lagrange and divided-difference interpolation, least-squares curve fitting, Simpson's rules and Gauss quadrature."
+      units: "Unit 4"
+    - title: "Numerical Methods"
+      by: "Ameeya Kumar Nayak and Sanjeev Kumar, IIT Roorkee (NPTEL)"
+      url: https://nptel.ac.in/courses/111107105
+      note: "Free video course. Iterative methods for linear systems, roots of equations, interpolation and numerical integration (trapezoidal, Simpson's, Gauss–Legendre)."
+      units: "Unit 4"
+
 resources:
   - title: VisualMath
     url: https://sumanthbhs.github.io/visualmath/

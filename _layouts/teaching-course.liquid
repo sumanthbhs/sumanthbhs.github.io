@@ -37,6 +37,7 @@ layout: default
 <a href="#papers">Past papers</a>
 <a href="#assessment">Assessment</a>
 <a href="#books">Books</a>
+<a href="#further">Further reading</a>
 <a href="#resources">Resources</a>
 </nav>
 
@@ -213,6 +214,31 @@ layout: default
 </ul>
 {%- else -%}
 <p>{{ tba }}</p>
+{%- endif -%}
+</section>
+
+<section id="further" class="tc-section">
+<h2 class="tc-h2">Further reading and free courses</h2>
+{%- if page.further -%}
+<p class="tc-muted tc-small">Free books and lecture courses from other universities, each matched to the units it supports.</p>
+{%- if page.further.books -%}
+<h3 class="tc-h3">Free books</h3>
+<ul class="tc-books tc-further">
+{%- for r in page.further.books -%}
+<li><a href="{{ r.url }}" target="_blank" rel="noopener"><em>{{ r.title }}</em></a>, {{ r.by }}. {{ r.note }}{%- if r.units -%} <span class="tc-pill tc-pill-soon">{{ r.units }}</span>{%- endif -%}</li>
+{%- endfor -%}
+</ul>
+{%- endif -%}
+{%- if page.further.courses -%}
+<h3 class="tc-h3">Video lectures and courses</h3>
+<ul class="tc-books tc-further">
+{%- for r in page.further.courses -%}
+<li><a href="{{ r.url }}" target="_blank" rel="noopener">{{ r.title }}</a>, {{ r.by }}. {{ r.note }}{%- if r.units -%} <span class="tc-pill tc-pill-soon">{{ r.units }}</span>{%- endif -%}</li>
+{%- endfor -%}
+</ul>
+{%- endif -%}
+{%- else -%}
+<p class="tc-muted">None yet.</p>
 {%- endif -%}
 </section>
 

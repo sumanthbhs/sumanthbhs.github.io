@@ -103,3 +103,4 @@ a.tc-course-name:hover { color: var(--global-theme-color); }
 .tc-books li { margin-bottom: 0.35rem; }
 .tc-h3 { font-size: 1.1rem; margin: 1.25rem 0 0.35rem; }
 .tc-unit-visual { margin-top: 0.35rem; align-items: center; }
+.tc-further li { margin-bottom: 0.6rem; }
