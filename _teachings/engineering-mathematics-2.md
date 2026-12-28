@@ -10,7 +10,7 @@ course_id: engineering-mathematics-2 # must match the id in _data/teaching.yml
 title: Engineering Mathematics – 2
 code: MTF111B
 term: 2026-27, even semester
-programme: "B.Tech, Faculty of Engineering and Technology"
+programme: "B.Tech, common to all programmes"
 credits: 4
 ltp: "3:2:0"
 status: upcoming # remove this line once classes start

@@ -24,7 +24,7 @@ courses:
   - id: engineering-mathematics-2
     title: Engineering Mathematics – 2
     code: MTF111B
-    blurb: Vector spaces, vector algebra, vector calculus and numerical methods (B.Tech).
+    blurb: Vector spaces, vector algebra, vector calculus and numerical methods (all B.Tech programmes).
     offerings:
       - year: 2026-27
         term: Even semester
