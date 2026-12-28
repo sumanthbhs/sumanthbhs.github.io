@@ -5,7 +5,9 @@ built. You don't edit anything else.
 
 ## How to name a file
 
-Start the name with L, the two-digit lecture number and an underscore, then say what it is:
+Start the name with L, the two-digit lecture number and an underscore, then say what it is.
+Lectures are numbered in the order you teach them, so L01 is the first lecture of the semester
+whatever unit it is from:
 
 - L03_notes.pdf: notes for lecture 3
 - L03_slides.pdf: slides for lecture 3

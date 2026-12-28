@@ -272,7 +272,7 @@ layout: default
 <h3 class="tc-h3">Free books</h3>
 <ul class="tc-books tc-further">
 {%- for r in page.further.books -%}
-<li><a href="{{ r.url }}" target="_blank" rel="noopener"><em>{{ r.title }}</em></a>, {{ r.by }}. {{ r.note }}{%- if r.units -%} <span class="tc-pill tc-pill-soon">{{ r.units }}</span>{%- endif -%}</li>
+<li><a class="tc-book-title" href="{{ r.url }}" target="_blank" rel="noopener">{{ r.title }}</a>, {{ r.by }}. {{ r.note }}{%- if r.units -%} <span class="tc-pill tc-pill-soon">{{ r.units }}</span>{%- endif -%}</li>
 {%- endfor -%}
 </ul>
 {%- endif -%}

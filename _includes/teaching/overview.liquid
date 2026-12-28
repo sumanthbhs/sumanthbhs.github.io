@@ -33,8 +33,12 @@
 {%- if c.blurb -%}<p class="tc-card-text">{{ c.blurb }}</p>{%- endif -%}
 <div class="tc-btns">
 <a class="tc-btn tc-btn-primary" href="{{ o.page | default: cp.url | relative_url }}">Course page →</a>
-<a class="tc-btn" href="{{ o.page | default: cp.url | relative_url }}#schedule">Lectures{% if n_lec > 0 %} <span class="tc-count">{{ n_lec }}</span>{% endif %}</a>
-<a class="tc-btn" href="{{ o.page | default: cp.url | relative_url }}#announcements">Announcements{% if n_ann > 0 %} <span class="tc-count">{{ n_ann }}</span>{% endif %}</a>
+{%- assign cdir = 'assets/courses/' | append: cid | append: '/' -%}
+{%- assign n_cf = 0 -%}{%- for f in site.static_files -%}{%- if f.path contains cdir and f.name != 'README.md' -%}{%- assign n_cf = n_cf | plus: 1 -%}{%- endif -%}{%- endfor -%}
+{%- for f in site.pages -%}{%- if f.path contains cdir -%}{%- assign n_cf = n_cf | plus: 1 -%}{%- endif -%}{%- endfor -%}
+{%- if n_lec > 0 or n_cf > 0 -%}<a class="tc-btn" href="{{ o.page | default: cp.url | relative_url }}#schedule">Lectures</a>{%- endif -%}
+{%- if cp.weeks.size > 0 -%}<a class="tc-btn" href="{{ o.page | default: cp.url | relative_url }}#plan">Week by week</a>{%- endif -%}
+{%- if n_ann > 0 -%}<a class="tc-btn" href="{{ o.page | default: cp.url | relative_url }}#announcements">Announcements</a>{%- endif -%}
 </div>
 </article>
 {%- endfor -%}
@@ -106,7 +110,7 @@
 <article class="tc-card tc-res-card tc-item" data-search="{{ r.title }} {{ r.description }} {{ r.tags | join: ' ' }}">
 <h3 class="tc-card-title">{{ r.title }}</h3>
 <p class="tc-card-text">{{ r.description }}</p>
-{%- if r.tags -%}<div class="tc-chips">{%- for t in r.tags -%}<span class="tc-chip tc-chip-plain"{% if o.code %} title="{{ o.code }}"{% endif %}>{{ t }}</span>{%- endfor -%}</div>{%- endif -%}
+{%- if r.tags -%}<div class="tc-chips">{%- for t in r.tags -%}<span class="tc-chip tc-chip-plain">{{ t }}</span>{%- endfor -%}</div>{%- endif -%}
 <div class="tc-btns"><a class="tc-btn tc-btn-primary" href="{{ r.url }}" target="_blank" rel="noopener noreferrer">{{ r.button | default: 'Open' }} →</a></div>
 </article>
 {%- endfor -%}

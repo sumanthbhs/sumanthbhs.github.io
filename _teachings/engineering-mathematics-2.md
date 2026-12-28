@@ -68,12 +68,43 @@ start:
 
 # Week by week. Write `planned` at the start of the semester; at the end of each week, write
 # what was actually taught in `covered`. Only `week` is needed.
+# Teaching order differs from the unit numbers: Unit 2 (vector algebra) comes first, while
+# attendance is low in the opening weeks, then Unit 1, then Units 3 and 4. Three lectures a week:
+# lectures 1-5 Unit 2, 6-15 Unit 1, 16-30 Unit 3, 31-45 Unit 4.
 weeks:
-  # - week: 1
-  #   planned: Vector spaces and subspaces
-  #   covered: Vector spaces; subspaces of R^3
+  - week: 1
+    planned: "Unit 2: scalars and vectors, addition and subtraction, angle between two vectors"
+  - week: 2
+    planned: "Unit 2: multiplication of vectors, scalar triple product, projections. Unit 1 begins: vector spaces"
+  - week: 3
+    planned: "Unit 1: vector spaces, subspaces, linear independence"
+  - week: 4
+    planned: "Unit 1: basis and dimension; row, column and null space of a matrix"
+  - week: 5
+    planned: "Unit 1: Rank–Nullity Theorem; linear transformations"
+  - week: 6
+    planned: "Unit 3: vector and scalar fields; derivatives of vector-valued functions"
+  - week: 7
+    planned: "Unit 3: curves, tangents, arc length"
+  - week: 8
+    planned: "Unit 3: gradient of a scalar field, directional derivatives"
+  - week: 9
+    planned: "Unit 3: divergence and curl of a vector field"
+  - week: 10
+    planned: "Unit 3: polar, cylindrical and spherical coordinate systems"
+  - week: 11
+    planned: "Unit 4: Newton–Raphson method"
+  - week: 12
+    planned: "Unit 4: Gauss–Seidel method for linear systems"
+  - week: 13
+    planned: "Unit 4: interpolation (Lagrange, Newton's divided difference)"
+  - week: 14
+    planned: "Unit 4: linear and non-linear curve fitting"
+  - week: 15
+    planned: "Unit 4: trapezoidal rule, Simpson's 1/3 and 3/8 rules, Gaussian quadrature"
 
-# Lectures. Files dropped in assets/courses/engineering-mathematics-2/ (named L03_notes.pdf,
+# Lectures are numbered in teaching order (L01 is the first lecture taught, a Unit 2 topic).
+# Files dropped in assets/courses/engineering-mathematics-2/ (named L03_notes.pdf,
 # L03_slides.pdf, L03_homework.pdf and so on) are listed under their lecture by themselves.
 # Add an entry here only to give a lecture a topic, a date or homework problems.
 # Write maths between $ signs, e.g. "Find the rank of $A = \begin{pmatrix}1&2\\2&4\end{pmatrix}$."
