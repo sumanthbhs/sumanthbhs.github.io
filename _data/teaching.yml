@@ -79,14 +79,14 @@ courses:
       - year: 2026-27
         term: Aug 2026
 
-# Base address of the visual-notes app; a module opens at <visual_base><module id>.
+# Base address of the VisualMath app; a module opens at <visual_base><module id>.
 visual_base: https://sumanthbhs.github.io/visualmath/?m=
 
 resources:
-  - title: Visual math notes
+  - title: VisualMath
     url: https://sumanthbhs.github.io/visualmath/
     description: >-
       An interactive tool for exploring mathematical ideas visually. It covers Linear Algebra,
       Calculus, and Probability & Statistics, with more topics added over time.
     tags: [Linear Algebra, Calculus, Probability & Statistics]
-    button: Open visual notes
+    button: Open VisualMath

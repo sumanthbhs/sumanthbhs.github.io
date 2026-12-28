@@ -69,7 +69,7 @@ layout: default
 {%- for u in page.units -%}
 <li><strong>{{ u.title }}</strong>{%- if u.hours -%} <span class="tc-muted tc-small">· {{ u.hours }} hours</span>{%- endif -%}
 {%- if u.topics -%}<div class="tc-unit-topics">{{ u.topics | markdownify | remove: '<p>' | remove: '</p>' }}</div>{%- endif -%}
-{%- if u.visual -%}<div class="tc-chips tc-unit-visual"><span class="tc-muted tc-small">Visual notes:</span>{%- for v in u.visual -%}<a class="tc-chip" href="{{ site.data.teaching.visual_base }}{{ v.id }}" target="_blank" rel="noopener">{{ v.title }}</a>{%- endfor -%}</div>{%- endif -%}</li>
+{%- if u.visual -%}<div class="tc-chips tc-unit-visual"><span class="tc-muted tc-small">VisualMath:</span>{%- for v in u.visual -%}<a class="tc-chip" href="{{ site.data.teaching.visual_base }}{{ v.id }}" target="_blank" rel="noopener">{{ v.title }}</a>{%- endfor -%}</div>{%- endif -%}</li>
 {%- endfor -%}
 </ol>
 {%- else -%}
@@ -118,7 +118,7 @@ layout: default
 {%- if l.slides -%}<a class="tc-chip" href="{{ l.slides | relative_url }}" target="_blank" rel="noopener">Slides</a>{%- endif -%}
 {%- if l.notebook -%}<a class="tc-chip" href="{{ l.notebook | relative_url }}" target="_blank" rel="noopener">Notebook</a>{%- endif -%}
 {%- if l.colab -%}<a class="tc-chip" href="{{ l.colab }}" target="_blank" rel="noopener">Open in Colab</a>{%- endif -%}
-{%- if l.visual -%}<a class="tc-chip" href="{{ l.visual }}" target="_blank" rel="noopener">Visual notes</a>{%- endif -%}
+{%- if l.visual -%}<a class="tc-chip" href="{{ l.visual }}" target="_blank" rel="noopener">VisualMath</a>{%- endif -%}
 {%- if l.practice -%}<a class="tc-chip" href="{{ l.practice | relative_url }}" target="_blank" rel="noopener">Practice</a>{%- endif -%}
 {%- if l.video -%}<a class="tc-chip" href="{{ l.video }}" target="_blank" rel="noopener">Video</a>{%- endif -%}
 </div></td>

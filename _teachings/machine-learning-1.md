@@ -22,7 +22,7 @@ announcements:
   #   text: Welcome! The first class is on ...
 
 # One item per unit of the syllabus.
-# `visual` lists matching modules in the visual-notes app (module id from EulerViz).
+# `visual` lists matching modules in the VisualMath app (its module id).
 # Add `formula_sheet: /assets/pdf/<file>.pdf` to a unit when its sheet is ready.
 units:
   - title: "Unit 1 – Regression and Classification"
@@ -152,7 +152,7 @@ books:
     note: recommended
 
 resources:
-  - title: Visual math notes
+  - title: VisualMath
     url: https://sumanthbhs.github.io/visualmath/
     note: interactive notes on Linear Algebra, Calculus, and Probability & Statistics
 ---
