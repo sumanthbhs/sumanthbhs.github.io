@@ -17,7 +17,7 @@ layout: default
 {%- if page.code -%}<span class="tc-code">{{ page.code }}</span>{%- else -%}<span class="tc-code tc-code-tba">Code TBA</span>{%- endif -%}
 <span>{{ page.term | default: 'Term TBA' }}</span>
 {%- if page.programme -%}<span>{{ page.programme }}</span>{%- endif -%}
-{%- if page.credits -%}<span>{{ page.credits }} credits</span>{%- endif -%}
+{%- if page.credits -%}<span>{{ page.credits }} credits{% if page.ltp %} (L:T:P {{ page.ltp }}){% endif %}</span>{%- endif -%}
 </p>
 </header>
 
@@ -64,11 +64,17 @@ layout: default
 <ol class="tc-units">
 {%- for u in page.units -%}
 <li><strong>{{ u.title }}</strong>{%- if u.hours -%} <span class="tc-muted tc-small">· {{ u.hours }} hours</span>{%- endif -%}
-{%- if u.topics -%}<div class="tc-unit-topics">{{ u.topics | markdownify | remove: '<p>' | remove: '</p>' }}</div>{%- endif -%}</li>
+{%- if u.topics -%}<div class="tc-unit-topics">{{ u.topics | markdownify | remove: '<p>' | remove: '</p>' }}</div>{%- endif -%}
+{%- if u.visual -%}<div class="tc-chips tc-unit-visual"><span class="tc-muted tc-small">Visual notes:</span>{%- for v in u.visual -%}<a class="tc-chip" href="{{ site.data.teaching.visual_base }}{{ v.id }}" target="_blank" rel="noopener">{{ v.title }}</a>{%- endfor -%}</div>{%- endif -%}</li>
 {%- endfor -%}
 </ol>
 {%- else -%}
 <p>{{ tba }}</p>
+{%- endif -%}
+{%- if page.outcomes -%}
+<h3 class="tc-h3">Course outcomes</h3>
+<p class="tc-muted tc-small">After the course, students will be able to:</p>
+<ol class="tc-units">{%- for o in page.outcomes -%}<li>{{ o }}</li>{%- endfor -%}</ol>
 {%- endif -%}
 </section>
 
@@ -198,7 +204,7 @@ layout: default
 {%- if page.books and page.books.size > 0 -%}
 <ul class="tc-books">
 {%- for b in page.books -%}
-<li><em>{{ b.title }}</em>{%- if b.authors -%}, {{ b.authors }}{%- endif -%}{%- if b.note -%} <span class="tc-muted tc-small">({{ b.note }})</span>{%- endif -%}</li>
+<li>{%- if b.authors -%}{{ b.authors }}{% if b.year %} ({{ b.year }}){% endif %}, {% endif -%}<em>{{ b.title }}</em>{%- if b.edition -%}, {{ b.edition }} ed.{%- endif -%}{%- if b.publisher -%}, {{ b.publisher }}{%- endif -%}.{%- if b.note -%} <span class="tc-pill tc-pill-soon">{{ b.note }}</span>{%- endif -%}</li>
 {%- endfor -%}
 </ul>
 {%- else -%}

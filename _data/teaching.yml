@@ -23,8 +23,8 @@ now:
 courses:
   - id: engineering-mathematics-2
     title: Engineering Mathematics – 2
-    code: # course code, e.g. MTF1xxx
-    blurb: The second course in the engineering mathematics sequence.
+    code: MTF111B
+    blurb: Vector spaces, vector algebra, vector calculus and numerical methods (B.Tech).
     offerings:
       - year: 2026-27
         term: Even semester
@@ -33,8 +33,8 @@ courses:
 
   - id: machine-learning-1
     title: Machine Learning – 1
-    code: # course code
-    blurb: A first course in machine learning.
+    code: MTE561A
+    blurb: Regression, classification, supervised and unsupervised learning (M.Sc. Mathematics).
     offerings:
       - year: 2026-27
         term: Even semester
@@ -78,6 +78,9 @@ courses:
     offerings:
       - year: 2026-27
         term: Aug 2026
+
+# Base address of the visual-notes app; a module opens at <visual_base><module id>.
+visual_base: https://sumanthbhs.github.io/visualmath/?m=
 
 resources:
   - title: Visual math notes
