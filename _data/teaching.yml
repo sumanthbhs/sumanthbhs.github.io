@@ -20,24 +20,39 @@ now:
     - engineering-mathematics-2
     - machine-learning-1
 
+# Courses, newest first. Each offering: year (academic year), optional term, level (UG or PG),
+# institution (left out for RUAS), and optionally `materials` and `page`. Offerings from the CV
+# (2013 to 2022-23) and from this site (2026-27); 2023-24 to 2025-26 are still to be added.
+# A course with no materials shows "Materials being digitised".
 courses:
   - id: engineering-mathematics-2
     title: Engineering Mathematics – 2
     code: MTF111B
     blurb: Vector spaces, vector algebra, vector calculus and numerical methods (all B.Tech programmes).
     offerings:
-      - year: 2026-27
+      - year: "2026-27"
         term: Even semester
+        level: UG
+        code: MTF111B
         page: /teaching/engineering-mathematics-2/
         upcoming: true
+      - year: "2019-20"
+        level: UG
+      - year: "2017-18"
+        level: UG
+      - year: "2014-15"
+        level: UG
+        institution: Bangalore University / UVCE
 
   - id: machine-learning-1
     title: Machine Learning – 1
     code: MTE561A
     blurb: Regression, classification, supervised and unsupervised learning (M.Sc. Mathematics).
     offerings:
-      - year: 2026-27
+      - year: "2026-27"
         term: Even semester
+        level: PG
+        code: MTE561A
         page: /teaching/machine-learning-1/
         upcoming: true
 
@@ -45,19 +60,36 @@ courses:
     title: Engineering Mathematics – 1
     code: MTF101B
     offerings:
-      - year: 2026-27
-        term: Aug 2026
+      - year: "2026-27"
+        term: Odd semester
+        level: UG
+        code: MTF101B
         materials:
           - title: Lecture notes
             url: /assets/pdf/engineering-mathematics-1-notes.pdf
             pages: 145
+      - year: "2022-23"
+        level: UG
+      - year: "2020-21"
+        level: UG
+      - year: "2018-19"
+        level: UG
+      - year: "2017-18"
+        level: UG
+      - year: "2014-15"
+        level: UG
+        institution: Bangalore University / UVCE
+      - year: "2013"
+        level: UG
+        institution: NMIT
 
   - id: calculus-linear-algebra
     title: Calculus and Linear Algebra
     code: MTF105A
     offerings:
-      - year: 2026-27
-        term: Aug 2026
+      - year: "2026-27"
+        term: Odd semester
+        code: MTF105A
         materials:
           - title: Theory notes
             url: /assets/pdf/calculus-linear-algebra-notes.pdf
@@ -76,8 +108,169 @@ courses:
     title: Statistics and Probability for Data Science
     code: MTC555A
     offerings:
-      - year: 2026-27
-        term: Aug 2026
+      - year: "2026-27"
+        term: Odd semester
+        code: MTC555A
+
+  - id: linear-algebra
+    title: Linear Algebra
+    code:
+    offerings:
+      - year: "2022-23"
+        level: PG
+
+  - id: abstract-algebra
+    title: Abstract Algebra
+    code:
+    offerings:
+      - year: "2022-23"
+        level: UG
+      - year: "2018-19"
+        level: PG
+
+  - id: discrete-mathematics-laboratory
+    title: Discrete Mathematics Laboratory
+    code:
+    offerings:
+      - year: "2022-23"
+        level: UG
+
+  - id: mathematical-analysis
+    title: Mathematical Analysis
+    code:
+    offerings:
+      - year: "2021-22"
+        level: UG
+      - year: "2020-21"
+        level: UG
+      - year: "2019-20"
+        level: PG
+      - year: "2018-19"
+        level: PG
+
+  - id: discrete-mathematics
+    title: Discrete Mathematics
+    code:
+    offerings:
+      - year: "2021-22"
+        level: UG
+      - year: "2017-18"
+        level: PG
+
+  - id: engineering-mathematics-4
+    title: Engineering Mathematics – 4
+    code:
+    offerings:
+      - year: "2021-22"
+        level: UG
+      - year: "2020-21"
+        level: UG
+      - year: "2019-20"
+        level: UG
+      - year: "2018-19"
+        level: UG
+      - year: "2014-15"
+        level: UG
+        institution: Bangalore University / UVCE
+
+  - id: additional-mathematics
+    title: Additional Mathematics
+    code:
+    offerings:
+      - year: "2021-22"
+        level: UG
+
+  - id: complex-analysis
+    title: Complex Analysis
+    code:
+    offerings:
+      - year: "2021-22"
+        level: PG
+      - year: "2020-21"
+        level: PG
+
+  - id: introduction-scientific-computing
+    title: Introduction to Scientific Computing
+    code:
+    offerings:
+      - year: "2020-21"
+        level: UG
+
+  - id: calculus-2
+    title: Calculus II
+    code:
+    offerings:
+      - year: "2019-20"
+        level: UG
+
+  - id: engineering-mathematics-3
+    title: Engineering Mathematics – 3
+    code:
+    offerings:
+      - year: "2019-20"
+        level: UG
+      - year: "2013"
+        level: UG
+        institution: NMIT
+
+  - id: calculus-1
+    title: Calculus I
+    code:
+    offerings:
+      - year: "2018-19"
+        level: UG
+
+  - id: introduction-python
+    title: Introduction to Python
+    code:
+    offerings:
+      - year: "2018-19"
+        level: UG
+
+  - id: applied-analysis
+    title: Applied Analysis
+    code:
+    offerings:
+      - year: "2018-19"
+        level: PG
+
+  - id: mathematics-for-chemists
+    title: Mathematics for Chemists
+    code:
+    offerings:
+      - year: "2017-18"
+        level: PG
+
+  - id: ordinary-differential-equations
+    title: Ordinary Differential Equations
+    code:
+    offerings:
+      - year: "2017-18"
+        level: PG
+
+  - id: introduction-latex
+    title: Introduction to LaTeX (laboratory)
+    code:
+    offerings:
+      - year: "2014-15"
+        level: PG
+        institution: Bangalore University / UVCE
+
+  - id: introduction-scilab
+    title: Introduction to Scilab (laboratory)
+    code:
+    offerings:
+      - year: "2014-15"
+        level: PG
+        institution: Bangalore University / UVCE
+
+  - id: introduction-maxima
+    title: Introduction to Maxima (laboratory)
+    code:
+    offerings:
+      - year: "2014-15"
+        level: PG
+        institution: Bangalore University / UVCE
 
 # Base address of the VisualMath app; a module opens at <visual_base><module id>.
 visual_base: https://sumanthbhs.github.io/visualmath/?m=
