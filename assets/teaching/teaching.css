@@ -61,21 +61,21 @@ a.tc-chip:hover { background: var(--global-theme-color); color: var(--global-bg-
 /* Tables (stack into cards on phones) */
 .tc-table-wrap { overflow-x: auto; }
 .tc-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
-.tc-table th { text-align: left; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--global-text-color-light);
+table.tc-table th { text-align: left; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--global-text-color-light);
   border-bottom: 2px solid var(--global-divider-color); padding: 0.5rem 0.6rem; }
-.tc-table td { border-bottom: 1px solid var(--global-divider-color); padding: 0.6rem; vertical-align: top; }
+table.tc-table td { border-top: 0; border-bottom: 1px solid var(--global-divider-color); padding: 0.6rem; vertical-align: top; font-size: inherit; }
 .tc-table tbody tr:hover { background: var(--global-hover-color, transparent); background: color-mix(in srgb, var(--global-theme-color) 5%, transparent); }
 .tc-course-name { font-weight: 600; color: var(--global-text-color); }
 a.tc-course-name:hover { color: var(--global-theme-color); }
 .tc-course-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-top: 0.3rem; }
 @media (max-width: 640px) {
-  .tc-table thead { display: none; }
-  .tc-table, .tc-table tbody, .tc-table tr, .tc-table td { display: block; width: 100%; }
+  table.tc-table thead { display: none; }
+  .tc-table, .tc-table tbody, .tc-table tr, table.tc-table td { display: block; width: 100%; }
   .tc-table tr { border: 1px solid var(--global-divider-color); border-radius: var(--tc-radius); margin-bottom: 0.75rem; padding: 0.35rem 0.25rem; }
-  .tc-table td { border: none; padding: 0.3rem 0.6rem; }
-  .tc-table td[data-label]::before { content: attr(data-label); display: block; font-size: 0.72rem; text-transform: uppercase;
+  table.tc-table td { border: none; padding: 0.3rem 0.6rem; }
+  table.tc-table td[data-label]::before { content: attr(data-label); display: block; font-size: 0.72rem; text-transform: uppercase;
     letter-spacing: 0.04em; color: var(--global-text-color-light); }
-  .tc-table td[data-label="Course"]::before { display: none; }
+  table.tc-table td[data-label="Course"]::before { display: none; }
   .tc-jump-course { top: 0; position: static; }
 }
 
