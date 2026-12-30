@@ -15,7 +15,7 @@ selected_papers: false # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
 
 announcements:
-  enabled: true # includes a list of news items
+  enabled: false # includes a list of news items
   scrollable: true # adds a vertical scroll bar if there are more than 3 news items
   limit: 5 # leave blank to include all the news in the `_news` folder
 
@@ -36,5 +36,5 @@ overpartitions, colour partitions, and designated summands. Alongside research, 
 range of undergraduate and postgraduate mathematics courses and enjoy building interactive
 visualizations of mathematical ideas.
 
-You can browse my [publications](/publications/) and [CV](/cv/), or find my work on
+My publications are also on
 [Google Scholar](https://scholar.google.com/citations?hl=en&user=itdKlOoAAAAJ).

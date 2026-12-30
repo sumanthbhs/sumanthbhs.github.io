@@ -14,7 +14,7 @@ nav_order: 3
 -->
 
 I teach undergraduate and postgraduate mathematics at the Department of Mathematics and
-Statistics, M. S. Ramaiah University of Applied Sciences. Course material is collected below;
-students are welcome to email me with questions.
+Statistics, M. S. Ramaiah University of Applied Sciences. Students are welcome to email me with
+questions.
 
 {% include teaching/overview.liquid %}

@@ -37,10 +37,9 @@
       "name": "Nitte Meenakshi Institute of Technology (NMIT)",
       "position": "Lecturer",
       "location": "Bengaluru, India",
-      "startDate": "2013-01-01",
-      "endDate": "2013-12-31",
       "summary": "",
-      "highlights": []
+      "highlights": [],
+      "date": "2013"
     },
     {
       "name": "TIFR Centre for Applicable Mathematics",
@@ -105,13 +104,13 @@
       "summary": "2013–2015."
     },
     {
-      "title": "CSIR-JRF and NET, Mathematical Sciences — All India Rank 26",
+      "title": "CSIR-JRF and NET, Mathematical Sciences, All India Rank 26",
       "date": "2013-01-01",
       "awarder": "CSIR-UGC",
       "summary": ""
     },
     {
-      "title": "GATE, Mathematics — All India Rank 149",
+      "title": "GATE, Mathematics, All India Rank 149",
       "date": "2011-01-01",
       "awarder": "IIT / IISc",
       "summary": ""
@@ -127,7 +126,6 @@
   "skills": [
     {
       "name": "Research",
-      "level": "",
       "icon": "fa-solid fa-square-root-variable",
       "keywords": [
         "Partition Theory",
@@ -139,7 +137,6 @@
     },
     {
       "name": "Teaching",
-      "level": "",
       "icon": "fa-solid fa-chalkboard-user",
       "keywords": [
         "Real & Complex Analysis",
@@ -151,7 +148,6 @@
     },
     {
       "name": "Computing",
-      "level": "",
       "icon": "fa-solid fa-laptop-code",
       "keywords": [
         "Python",
@@ -162,54 +158,39 @@
       ]
     }
   ],
-  "interests": [
-    {
-      "name": "Research Interests",
-      "icon": "fa-solid fa-tag",
-      "keywords": [
-        "Partition Theory",
-        "Number Theory",
-        "Ramanujan's theta-functions"
-      ]
-    }
-  ],
+  "interests": [],
   "languages": [],
   "references": [],
   "projects": [
     {
       "name": "Arithmetic Properties of Parity Restricted Coloured Partitions",
-      "summary": "PG project supervision — Sanjay S.",
-      "startDate": "2026-01-01",
-      "endDate": "2026-01-01",
-      "highlights": []
+      "summary": "PG project supervision: Sanjay S.",
+      "highlights": [],
+      "date": "2026"
     },
     {
       "name": "Congruences for Restricted Partition Function",
-      "summary": "PG project supervision — Maheshwari Bagi",
-      "startDate": "2024-01-01",
-      "endDate": "2024-01-01",
-      "highlights": []
+      "summary": "PG project supervision: Maheshwari Bagi",
+      "highlights": [],
+      "date": "2024"
     },
     {
       "name": "Applications of Group Theory",
-      "summary": "UG project supervision — Shreyanka D and Yukthashree A",
-      "startDate": "2023-01-01",
-      "endDate": "2023-01-01",
-      "highlights": []
+      "summary": "UG project supervision: Shreyanka D and Yukthashree A",
+      "highlights": [],
+      "date": "2023"
     },
     {
       "name": "Congruences for Overpartitions",
-      "summary": "UG project supervision — Nikhil K and Naveen R",
-      "startDate": "2023-01-01",
-      "endDate": "2023-01-01",
-      "highlights": []
+      "summary": "UG project supervision: Nikhil K and Naveen R",
+      "highlights": [],
+      "date": "2023"
     },
     {
       "name": "A Study on Fibonacci Sequence and its Generalizations",
-      "summary": "UG project supervision — Poojaa K",
-      "startDate": "2021-01-01",
-      "endDate": "2021-01-01",
-      "highlights": []
+      "summary": "UG project supervision: Poojaa K",
+      "highlights": [],
+      "date": "2021"
     }
   ]
 }

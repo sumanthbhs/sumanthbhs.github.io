@@ -98,7 +98,6 @@ assessment:
   #   details: ...
 
 books:
-  - title: "Class notes"
   - authors: "James, Witten, Hastie, Tibshirani and Taylor"
     year: 2024
     title: "An Introduction to Statistical Learning with Applications in Python"
@@ -157,7 +156,4 @@ further:
       by: "Gilbert Strang, MIT OpenCourseWare"
       url: https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/
 
-resources:
-  - title: VisualMath
-    url: https://sumanthbhs.github.io/visualmath/
 ---

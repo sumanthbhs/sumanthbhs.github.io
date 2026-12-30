@@ -84,7 +84,6 @@ a.tc-course-name:hover { color: var(--global-theme-color); }
 .tc-mat-list { list-style: none; padding: 0; margin: 0; }
 .tc-mat-list li { padding: 0.35rem 0; border-bottom: 1px dashed var(--global-divider-color); }
 .tc-mat-list li:last-child { border-bottom: none; }
-.tc-mat-list a::before { content: "📄 "; }
 
 /* Course pages */
 .tc-back { margin: 0.5rem 0; font-size: 0.9rem; }

@@ -259,7 +259,7 @@ layout: default
 <h2 class="tc-h2">Further reading</h2>
 {%- if page.further -%}
 {%- if page.further.books -%}
-<h3 class="tc-h3">Books</h3>
+{%- if page.further.courses -%}<h3 class="tc-h3">Books</h3>{%- endif -%}
 <ul class="tc-books tc-further">
 {%- for r in page.further.books -%}
 <li><a class="tc-book-title" href="{{ r.url }}" target="_blank" rel="noopener">{{ r.title }}</a>, {{ r.by }}</li>
@@ -267,7 +267,7 @@ layout: default
 </ul>
 {%- endif -%}
 {%- if page.further.courses -%}
-<h3 class="tc-h3">Courses</h3>
+{%- if page.further.books -%}<h3 class="tc-h3">Courses</h3>{%- endif -%}
 <ul class="tc-books tc-further">
 {%- for r in page.further.courses -%}
 <li><a href="{{ r.url }}" target="_blank" rel="noopener">{{ r.title }}</a>, {{ r.by }}</li>
@@ -291,6 +291,6 @@ layout: default
 </section>
 {%- endif -%}
 
-<p class="tc-back"><a href="{{ '/teaching/' | relative_url }}">← All teaching</a></p>
+
 </div>
 <script src="{{ '/assets/teaching/teaching.js' | relative_url }}" defer></script>

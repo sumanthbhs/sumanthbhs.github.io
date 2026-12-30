@@ -98,7 +98,6 @@ assessment:
   #   details: ...
 
 books:
-  - title: "Class notes"
   - authors: "Glyn James"
     year: 2016
     title: "Advanced Modern Engineering Mathematics"
@@ -160,7 +159,4 @@ further:
       by: "Ameeya Kumar Nayak and Sanjeev Kumar, IIT Roorkee (NPTEL)"
       url: https://nptel.ac.in/courses/111107105
 
-resources:
-  - title: VisualMath
-    url: https://sumanthbhs.github.io/visualmath/
 ---

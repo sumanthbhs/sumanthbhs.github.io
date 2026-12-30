@@ -6,11 +6,10 @@ title: blank # the website title (if blank, full name will be used instead)
 first_name: Sumanth
 middle_name: Bharadwaj
 last_name: H S
-contact_note: >
-  The best way to reach me is by email.
+contact_note:
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
   Academic website of Dr. Sumanth Bharadwaj H. S., Assistant Professor of Mathematics at
-  M. S. Ramaiah University of Applied Sciences — research in partition theory, number theory,
+  M. S. Ramaiah University of Applied Sciences. Research in partition theory, number theory
   and Ramanujan's theta-functions.
 footer_text: >
 keywords: Sumanth Bharadwaj, partition theory, number theory, Ramanujan theta functions, q-series, congruences, MSRUAS # add your own keywords or leave empty
@@ -357,7 +356,7 @@ scholar:
   # Note: if you have latex math in your bibtex, the latex filter
   # preprocessing may conflict with MathJAX if the latter is enabled.
   # See https://github.com/alshedivat/al-folio/issues/357.
-  bibtex_filters: [latex, smallcaps, superscript]
+  bibtex_filters: [smallcaps, superscript]
 
   replace_strings: true
   join_strings: true
