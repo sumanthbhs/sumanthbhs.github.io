@@ -110,3 +110,5 @@ a.tc-course-name:hover { color: var(--global-theme-color); }
 .tc-chip-hw { border-color: var(--global-theme-color); }
 .tc-week-table tr.tc-week-now td { background: color-mix(in srgb, var(--global-theme-color) 10%, transparent); }
 .tc-week-table tr.tc-week-now td:first-child { font-weight: 700; }
+.tc-syl { list-style: none; padding-left: 0; }
+.tc-book-title { font-style: italic; }

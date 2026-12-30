@@ -12,9 +12,7 @@ code: MTF111B
 term: 2026-27, even semester
 programme: "B.Tech, common to all programmes"
 credits: 4
-total_hours: 60
-ltp: "3:2:0"
-status: upcoming # remove this line once classes start
+status: upcoming
 
 # Newest first. `text` can use Markdown and $math$.
 announcements:
@@ -26,19 +24,16 @@ announcements:
 # Add `formula_sheet: /assets/pdf/<file>.pdf` to a unit when its sheet is ready.
 units:
   - title: "Unit 1 – Vector Spaces"
-    hours: 10
     topics: "Vector spaces, subspaces, linear independence, basis and dimension; row, column and null space of a matrix, Rank–Nullity Theorem; linear transformations."
     visual:
       - { title: "Vector spaces", id: vectorspaces }
       - { title: "Row, column & null space", id: fundspaces }
       - { title: "Linear transformations", id: lineartransform }
   - title: "Unit 2 – Vector Algebra"
-    hours: 5
     topics: "Review of vector algebra: scalars and vectors, addition and subtraction of vectors, angle between two vectors, scalar triple product, multiplication of vectors, projections of two vectors."
     visual:
       - { title: "Projections (orthogonality)", id: orthogonality }
   - title: "Unit 3 – Vector Calculus"
-    hours: 15
     topics: "Vector and scalar fields, derivatives of vector-valued functions, curves, tangents, arc length; gradient of a scalar field, directional derivatives, divergence and curl of a vector field; polar, cylindrical and spherical coordinate systems."
     visual:
       - { title: "Curves, tangents & arc length", id: lineint }
@@ -46,7 +41,6 @@ units:
       - { title: "Polar coordinates", id: polar }
       - { title: "Cylindrical & spherical coordinates", id: cylsph }
   - title: "Unit 4 – Numerical Methods"
-    hours: 15
     topics: "Newton–Raphson method; Gauss–Seidel method for linear systems; interpolation: Lagrange, Newton's divided difference; linear and non-linear curve fitting; numerical integration: trapezoidal rule, Simpson's 1/3 rule, Simpson's 3/8 rule, Gaussian quadrature."
     visual:
       - { title: "Newton–Raphson", id: newton }
@@ -105,91 +99,68 @@ assessment:
 
 books:
   - title: "Class notes"
-    note: essential
   - authors: "Glyn James"
     year: 2016
     title: "Advanced Modern Engineering Mathematics"
     edition: "4th"
     publisher: "Pearson"
-    note: essential
   - authors: "Steven J. Leon"
     year: 2010
     title: "Linear Algebra with Applications"
     edition: "8th"
     publisher: "Pearson"
-    note: essential
   - authors: "S. S. Sastry"
     year: 2012
     title: "Introductory Methods of Numerical Analysis"
     edition: "5th"
     publisher: "PHI Learning"
-    note: essential
   - authors: "Erwin Kreyszig"
     year: 2015
     title: "Advanced Engineering Mathematics"
     edition: "10th"
     publisher: "Wiley"
-    note: recommended
   - authors: "Marsden and Tromba"
     year: 2012
     title: "Vector Calculus"
     edition: "6th"
     publisher: "W. H. Freeman"
-    note: recommended
   - authors: "Dennis G. Zill"
     year: 2017
     title: "Advanced Engineering Mathematics"
     edition: "6th"
     publisher: "Jones and Bartlett India"
-    note: recommended
   - authors: "B. S. Grewal"
     year: 2021
     title: "Higher Engineering Mathematics"
     edition: "44th"
     publisher: "Khanna"
-    note: recommended
 
 further:
   books:
     - title: "Calculus Volume 3"
       by: "Gilbert Strang and Edwin Herman, OpenStax (Rice University)"
       url: https://openstax.org/details/books/calculus-volume-3
-      note: "Free textbook. Chapter 2 covers vectors, dot and cross products, and cylindrical and spherical coordinates; Chapter 1 covers polar coordinates; Chapter 6 covers vector fields, line integrals, divergence and curl."
-      units: "Units 2 and 3"
     - title: "Linear Algebra"
       by: "Jim Hefferon"
       url: https://joshua.smcvt.edu/linearalgebra/
-      note: "Free book under an open licence, with complete answers to all exercises. Vector spaces, basis and dimension, and linear maps."
-      units: "Unit 1"
     - title: "Holistic Numerical Methods"
       by: "University of South Florida"
       url: https://nm.mathforcollege.com/
-      note: "Free open courseware with notes, videos and worked problems on Newton–Raphson, Gauss–Seidel, interpolation, regression and integration, including Simpson's 3/8 rule and Gauss quadrature."
-      units: "Unit 4"
   courses:
     - title: "18.06SC Linear Algebra"
       by: "Gilbert Strang, MIT OpenCourseWare"
       url: https://www.ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011
-      note: "Complete free video lectures. Vector spaces and subspaces, basis and dimension, the four fundamental subspaces, linear transformations, orthogonality and projections."
-      units: "Unit 1"
     - title: "18.02SC Multivariable Calculus"
       by: "MIT OpenCourseWare"
       url: https://www.ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/
-      note: "Free lecture videos, notes and problems. Part A of Unit 1 covers vectors, determinants and planes; Unit 3 Part B covers vector fields, line integrals, gradient fields and curl."
-      units: "Units 2 and 3"
     - title: "Numerical Methods for Engineers"
       by: "Niket Kaisare, IIT Madras (NPTEL)"
       url: https://nptel.ac.in/courses/127106019
-      note: "Free video course. Newton–Raphson, Gauss–Seidel, Lagrange and divided-difference interpolation, least-squares curve fitting, Simpson's rules and Gauss quadrature."
-      units: "Unit 4"
     - title: "Numerical Methods"
       by: "Ameeya Kumar Nayak and Sanjeev Kumar, IIT Roorkee (NPTEL)"
       url: https://nptel.ac.in/courses/111107105
-      note: "Free video course. Iterative methods for linear systems, roots of equations, interpolation and numerical integration (trapezoidal, Simpson's, Gauss–Legendre)."
-      units: "Unit 4"
 
 resources:
   - title: VisualMath
     url: https://sumanthbhs.github.io/visualmath/
-    note: interactive notes on Linear Algebra, Calculus, and Probability & Statistics
 ---

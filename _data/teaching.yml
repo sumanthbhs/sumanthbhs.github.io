@@ -421,8 +421,5 @@ visual_base: https://sumanthbhs.github.io/visualmath/?m=
 resources:
   - title: VisualMath
     url: https://sumanthbhs.github.io/visualmath/
-    description: >-
-      An interactive tool for exploring mathematical ideas visually. It covers Linear Algebra,
-      Calculus, and Probability & Statistics, with more topics added over time.
-    tags: [Linear Algebra, Calculus, Probability & Statistics]
+    description: Interactive visual notes for my courses.
     button: Open VisualMath

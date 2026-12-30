@@ -17,14 +17,10 @@ layout: default
 {%- if page.code -%}<span class="tc-code">{{ page.code }}</span>{%- else -%}<span class="tc-code tc-code-tba">Code TBA</span>{%- endif -%}
 <span>{{ page.term | default: 'Term TBA' }}</span>
 {%- if page.programme -%}<span>{{ page.programme }}</span>{%- endif -%}
-{%- if page.credits -%}<span>{{ page.credits }} credits{% if page.ltp %} (L:T:P {{ page.ltp }}){% endif %}</span>{%- endif -%}
-{%- if page.total_hours -%}<span>{{ page.total_hours }} hours</span>{%- endif -%}
+{%- if page.credits -%}<span>{{ page.credits }} credits</span>{%- endif -%}
 </p>
 </header>
 
-{%- if page.status == 'upcoming' -%}
-<div class="tc-banner">This course starts next semester. The schedule, notes and slides will appear on this page as the course runs.</div>
-{%- endif -%}
 
 {%- comment -%} Files dropped in assets/courses/<course_id>/ are listed automatically. {%- endcomment -%}
 {%- assign files_dir = 'assets/courses/' | append: page.course_id | append: '/' -%}
@@ -83,12 +79,9 @@ layout: default
 <section id="syllabus" class="tc-section">
 <h2 class="tc-h2">Syllabus</h2>
 {%- if page.units and page.units.size > 0 -%}
-{%- if page.total_hours -%}{%- assign unit_hours = 0 -%}{%- for u in page.units -%}{%- assign unit_hours = unit_hours | plus: u.hours -%}{%- endfor -%}
-<p class="tc-muted tc-small">{{ page.total_hours }} hours in all over 15 weeks.{% if unit_hours != page.total_hours %} The unit hours below ({{ unit_hours }}) are lecture hours; tutorials make up the rest.{% endif %}</p>
-{%- endif -%}
-<ol class="tc-units">
+<ol class="tc-units tc-syl">
 {%- for u in page.units -%}
-<li><strong>{{ u.title }}</strong>{%- if u.hours -%} <span class="tc-muted tc-small">· {{ u.hours }} hours</span>{%- endif -%}
+<li><strong>{{ u.title }}</strong>
 {%- if u.topics -%}<div class="tc-unit-topics">{{ u.topics | markdownify | remove: '<p>' | remove: '</p>' }}</div>{%- endif -%}
 {%- if u.visual -%}<div class="tc-chips tc-unit-visual"><span class="tc-muted tc-small">VisualMath:</span>{%- for v in u.visual -%}<a class="tc-chip" href="{{ site.data.teaching.visual_base }}{{ v.id }}" target="_blank" rel="noopener">{{ v.title }}</a>{%- endfor -%}</div>{%- endif -%}</li>
 {%- endfor -%}
@@ -105,7 +98,6 @@ layout: default
 {%- if page.weeks.size > 0 -%}
 <section id="plan" class="tc-section">
 <h2 class="tc-h2">Week by week</h2>
-<p class="tc-muted tc-small">What was covered each week, filled in at the end of the week. The plan is shown alongside in grey.</p>
 {%- if page.start -%}{%- assign s0 = page.start | date: "%s" | plus: 0 -%}{%- endif -%}
 <div class="tc-table-wrap">
 <table class="tc-table tc-week-table">
@@ -191,7 +183,6 @@ layout: default
 {%- if has_formulas -%}
 <section id="formulas" class="tc-section">
 <h2 class="tc-h2">Formula sheets</h2>
-<p class="tc-muted tc-small">One page per unit: each formula with when to use it.</p>
 <ul class="tc-mat-list">
 {%- for u in page.units -%}{%- if u.formula_sheet -%}
 <li><a href="{{ u.formula_sheet | relative_url }}" target="_blank" rel="noopener">{{ u.title }}</a> <span class="tc-muted tc-small">PDF</span></li>
@@ -256,7 +247,7 @@ layout: default
 {%- if page.books and page.books.size > 0 -%}
 <ul class="tc-books">
 {%- for b in page.books -%}
-<li>{%- if b.authors -%}{{ b.authors }}{% if b.year %} ({{ b.year }}){% endif %}, {% endif -%}<em>{{ b.title }}</em>{%- if b.edition -%}, {{ b.edition }} ed.{%- endif -%}{%- if b.publisher -%}, {{ b.publisher }}{%- endif -%}.{%- if b.note -%} <span class="tc-pill tc-pill-soon">{{ b.note }}</span>{%- endif -%}</li>
+<li>{%- if b.authors -%}{{ b.authors }}{% if b.year %} ({{ b.year }}){% endif %}, {% endif -%}{% if b.url %}<a class="tc-book-title" href="{{ b.url }}" target="_blank" rel="noopener">{{ b.title }}</a>{% else %}<em>{{ b.title }}</em>{% endif %}{%- if b.edition -%}, {{ b.edition }} ed.{%- endif -%}{%- if b.publisher -%}, {{ b.publisher }}{%- endif -%}.</li>
 {%- endfor -%}
 </ul>
 {%- endif -%}
@@ -265,22 +256,21 @@ layout: default
 
 {%- if page.further -%}
 <section id="further" class="tc-section">
-<h2 class="tc-h2">Further reading and free courses</h2>
+<h2 class="tc-h2">Further reading</h2>
 {%- if page.further -%}
-<p class="tc-muted tc-small">Free books and lecture courses from other universities, each matched to the units it supports.</p>
 {%- if page.further.books -%}
-<h3 class="tc-h3">Free books</h3>
+<h3 class="tc-h3">Books</h3>
 <ul class="tc-books tc-further">
 {%- for r in page.further.books -%}
-<li><a href="{{ r.url }}" target="_blank" rel="noopener"><em>{{ r.title }}</em></a>, {{ r.by }}. {{ r.note }}{%- if r.units -%} <span class="tc-pill tc-pill-soon">{{ r.units }}</span>{%- endif -%}</li>
+<li><a class="tc-book-title" href="{{ r.url }}" target="_blank" rel="noopener">{{ r.title }}</a>, {{ r.by }}</li>
 {%- endfor -%}
 </ul>
 {%- endif -%}
 {%- if page.further.courses -%}
-<h3 class="tc-h3">Video lectures and courses</h3>
+<h3 class="tc-h3">Courses</h3>
 <ul class="tc-books tc-further">
 {%- for r in page.further.courses -%}
-<li><a href="{{ r.url }}" target="_blank" rel="noopener">{{ r.title }}</a>, {{ r.by }}. {{ r.note }}{%- if r.units -%} <span class="tc-pill tc-pill-soon">{{ r.units }}</span>{%- endif -%}</li>
+<li><a href="{{ r.url }}" target="_blank" rel="noopener">{{ r.title }}</a>, {{ r.by }}</li>
 {%- endfor -%}
 </ul>
 {%- endif -%}
@@ -294,7 +284,7 @@ layout: default
 {%- if page.resources and page.resources.size > 0 -%}
 <ul class="tc-books">
 {%- for r in page.resources -%}
-<li><a href="{{ r.url | relative_url }}" target="_blank" rel="noopener">{{ r.title }}</a>{%- if r.note -%}: {{ r.note }}{%- endif -%}</li>
+<li><a href="{{ r.url | relative_url }}" target="_blank" rel="noopener">{{ r.title }}</a></li>
 {%- endfor -%}
 </ul>
 {%- endif -%}
